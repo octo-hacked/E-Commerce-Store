@@ -26,8 +26,11 @@ export const useOptimizedScroll = ({
     const currentScrollY = window.scrollY;
     const scrollDifference = currentScrollY - lastScrollY.current;
 
-    // Only trigger if scroll difference exceeds threshold
-    if (Math.abs(scrollDifference) >= threshold) {
+    // Always trigger for immediate response, but with smarter detection
+    if (
+      Math.abs(scrollDifference) >= threshold ||
+      Math.abs(scrollDifference) > 1
+    ) {
       const direction = scrollDifference > 0 ? "down" : "up";
       onScroll?.(currentScrollY, direction);
       lastScrollY.current = currentScrollY;
