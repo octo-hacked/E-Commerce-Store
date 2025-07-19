@@ -146,7 +146,7 @@ export const ProductPageSection = () => {
   const imageY = useTransform(
     scrollYProgress,
     [0, 1],
-    [0, window.innerWidth < 768 ? 0 : -50], // No parallax on mobile
+    [0, isMobile ? 0 : -50], // No parallax on mobile
   );
 
   // Handle mouse movement for zoom
