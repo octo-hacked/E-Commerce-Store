@@ -246,6 +246,7 @@ export const ProductPageSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20">
           {/* Sticky Image Gallery */}
           <motion.div
+            ref={galleryRef}
             className={`product-image-gallery ${isMobile ? "relative" : "relative"}`}
             style={{
               y: isMobile ? 0 : imageY,
