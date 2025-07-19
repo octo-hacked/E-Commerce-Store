@@ -194,7 +194,13 @@ export const ProductPageSection = () => {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Sticky Image Gallery */}
-          <motion.div className="sticky top-8 h-fit" style={{ y: imageY }}>
+          <motion.div
+            className="lg:sticky lg:top-8 h-fit"
+            style={{
+              y: imageY,
+              willChange: "transform", // Optimize for performance
+            }}
+          >
             {/* Main Image */}
             <div
               ref={imageRef}
