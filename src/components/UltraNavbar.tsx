@@ -227,7 +227,7 @@ export const UltraNavbar = ({ cartItemCount = 0, onCartOpen }: NavbarProps) => {
         variants={navVariants}
         animate={isVisible ? "visible" : "hidden"}
         transition={{
-          duration: 0.3,
+          duration: 0.2, // Reduced from 0.3 to 0.2 for faster response
           ease: [0.25, 0.46, 0.45, 0.94],
         }}
         data-navbar
