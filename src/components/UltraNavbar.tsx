@@ -36,7 +36,7 @@ const navItems = [
 // Memoized components for better performance
 const Logo = ({ onClick }: { onClick?: () => void }) => (
   <motion.div
-    className="flex items-center cursor-pointer select-none"
+    className="flex items-center select-none"
     whileHover={{ scale: 1.05 }}
     whileTap={{ scale: 0.95 }}
     onClick={onClick}
