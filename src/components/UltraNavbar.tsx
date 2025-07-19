@@ -97,7 +97,7 @@ const NavItem = ({
       {item.badge === "Hot" && (
         <Badge
           variant="destructive"
-          className="absolute -top-2 -right-4 text-xs px-1.5 py-0.5"
+          className="absolute -top-2 -right-8 text-xs px-1.5 py-0.5 whitespace-nowrap z-10"
         >
           Hot
         </Badge>
