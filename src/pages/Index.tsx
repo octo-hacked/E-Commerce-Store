@@ -1,6 +1,7 @@
 import { HeroSection } from '@/components/HeroSection';
 import { CustomCursor } from '@/components/CustomCursor';
 import { ProductCarousel } from '@/components/ProductCarousel';
+import { ProductGrid } from '@/components/ProductGrid';
 
 const Index = () => {
   return (
@@ -8,6 +9,7 @@ const Index = () => {
       <CustomCursor />
       <HeroSection />
       <ProductCarousel />
+      <ProductGrid />
       
       {/* Placeholder for additional sections */}
       <div className="h-screen bg-secondary flex items-center justify-center">
