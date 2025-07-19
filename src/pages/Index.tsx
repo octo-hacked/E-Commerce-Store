@@ -37,6 +37,7 @@ const Index = () => {
       onCartOpen={handleCartOpen}
     >
       <div className="min-h-screen bg-background">
+        <CustomCursor />
         <UltraNavbar
           cartItemCount={cartItemCount}
           onCartOpen={handleCartOpen}
