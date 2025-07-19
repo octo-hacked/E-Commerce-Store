@@ -214,6 +214,24 @@
   .shadow-glow {
     box-shadow: var(--shadow-glow);
   }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+    background-size: 200% 100%;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 @keyframes letterAppear {
