@@ -4,6 +4,7 @@ import { ProductCarousel } from "@/components/ProductCarousel";
 import { ProductGrid } from "@/components/ProductGrid";
 import { ProductPageSection } from "@/components/ProductPageSection";
 import { BrandStorySection } from "@/components/BrandStorySection";
+import { CartCheckoutSection } from "@/components/CartCheckoutSection";
 
 const Index = () => {
   return (
