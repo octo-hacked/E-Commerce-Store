@@ -173,19 +173,14 @@ export const ProductPageSection = () => {
     offset: ["start center", "end center"],
   });
 
-  // Calculate scroll distance based on height difference for natural flow
+  // Calculate scroll distance based on height difference for perfect sync
   const heightDifference = Math.max(0, detailsHeight - galleryHeight);
-  const maxScroll = isMobile ? 0 : Math.min(heightDifference, 300); // Cap at 300px for smoothness
+  const maxScroll = isMobile ? 0 : heightDifference * 0.6; // Use 60% of height difference for natural feel
 
   const imageY = useTransform(
     scrollYProgress,
-    [0, 0.2, 0.8, 1],
-    [
-      0,
-      isMobile ? 0 : -maxScroll * 0.3,
-      isMobile ? 0 : -maxScroll * 0.8,
-      isMobile ? 0 : -maxScroll,
-    ],
+    [0, 1],
+    [0, isMobile ? 0 : -maxScroll],
   );
 
   // Handle mouse movement for zoom
