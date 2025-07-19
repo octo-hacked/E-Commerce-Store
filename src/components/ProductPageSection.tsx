@@ -173,11 +173,19 @@ export const ProductPageSection = () => {
     offset: ["start center", "end center"],
   });
 
-  // Improved sticky behavior - make gallery follow the details section more naturally
+  // Calculate scroll distance based on height difference for natural flow
+  const heightDifference = Math.max(0, detailsHeight - galleryHeight);
+  const maxScroll = isMobile ? 0 : Math.min(heightDifference, 300); // Cap at 300px for smoothness
+
   const imageY = useTransform(
     scrollYProgress,
-    [0, 0.3, 0.7, 1],
-    [0, isMobile ? 0 : -20, isMobile ? 0 : -100, isMobile ? 0 : -200],
+    [0, 0.2, 0.8, 1],
+    [
+      0,
+      isMobile ? 0 : -maxScroll * 0.3,
+      isMobile ? 0 : -maxScroll * 0.8,
+      isMobile ? 0 : -maxScroll,
+    ],
   );
 
   // Handle mouse movement for zoom
