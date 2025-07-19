@@ -150,14 +150,14 @@ export const ProductPageSection = () => {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end end"],
+    offset: ["start center", "end center"],
   });
 
-  // Smooth sticky effect for image gallery (disabled on mobile)
+  // Improved sticky behavior - make gallery follow the details section more naturally
   const imageY = useTransform(
     scrollYProgress,
-    [0, 1],
-    [0, isMobile ? 0 : -50], // No parallax on mobile
+    [0, 0.3, 0.7, 1],
+    [0, isMobile ? 0 : -20, isMobile ? 0 : -100, isMobile ? 0 : -200],
   );
 
   // Handle mouse movement for zoom
