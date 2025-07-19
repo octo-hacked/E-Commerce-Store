@@ -17,7 +17,7 @@ export const HeroSection = () => {
   }, []);
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-background pt-20 lg:pt-24">
+    <section className="relative h-[calc(100vh-60px)] overflow-hidden bg-background pt-20 lg:pt-24">
       {/* Background with enhanced parallax */}
       <div
         className="absolute inset-0 parallax-bg"
