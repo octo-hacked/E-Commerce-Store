@@ -12,12 +12,7 @@ const Index = () => {
       <ProductCarousel />
       <ProductGrid />
 
-      {/* Placeholder for additional sections */}
-      <div className="h-screen bg-secondary flex items-center justify-center">
-        <p className="text-2xl text-muted-foreground">
-          Next sections will go here...
-        </p>
-      </div>
+      <ProductPageSection />
     </div>
   );
 };
