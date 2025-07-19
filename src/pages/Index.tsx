@@ -1,21 +1,55 @@
-import { HeroSection } from '@/components/HeroSection';
-import { CustomCursor } from '@/components/CustomCursor';
-import { ProductCarousel } from '@/components/ProductCarousel';
-import { ProductGrid } from '@/components/ProductGrid';
+import { useState } from "react";
+import { HeroSection } from "@/components/HeroSection";
+import { CustomCursor } from "@/components/CustomCursor";
+import { ProductCarousel } from "@/components/ProductCarousel";
+import { ProductGrid } from "@/components/ProductGrid";
+import { ProductPageSection } from "@/components/ProductPageSection";
+import { BrandStorySection } from "@/components/BrandStorySection";
+import { CartCheckoutSection } from "@/components/CartCheckoutSection";
+import { SocialProofSection } from "@/components/SocialProofSection";
+import { MobileResponsiveLayout } from "@/components/MobileResponsiveLayout";
+import { UltraNavbar } from "@/components/UltraNavbar";
 
 const Index = () => {
+  const [cartItemCount, setCartItemCount] = useState(3); // Mock cart count
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
+  const handleRefresh = async () => {
+    // Simulate refresh action
+    return new Promise<void>((resolve) => {
+      setTimeout(() => {
+        console.log("Page refreshed!");
+        resolve();
+      }, 1500);
+    });
+  };
+
+  const handleCartOpen = () => {
+    setIsCartOpen(true);
+  };
+
   return (
-    <div className="min-h-screen bg-background">
-      <CustomCursor />
-      <HeroSection />
-      <ProductCarousel />
-      <ProductGrid />
-      
-      {/* Placeholder for additional sections */}
-      <div className="h-screen bg-secondary flex items-center justify-center">
-        <p className="text-2xl text-muted-foreground">Next sections will go here...</p>
+    <MobileResponsiveLayout
+      enablePullToRefresh={true}
+      onRefresh={handleRefresh}
+      cartItemCount={cartItemCount}
+      onCartOpen={handleCartOpen}
+    >
+      <div className="min-h-screen bg-background">
+        <CustomCursor />
+        <UltraNavbar
+          cartItemCount={cartItemCount}
+          onCartOpen={handleCartOpen}
+        />
+        <HeroSection />
+        <ProductCarousel />
+        <ProductGrid />
+        <ProductPageSection />
+        <BrandStorySection />
+        <SocialProofSection />
+        <CartCheckoutSection />
       </div>
-    </div>
+    </MobileResponsiveLayout>
   );
 };
 

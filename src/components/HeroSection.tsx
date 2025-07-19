@@ -1,23 +1,23 @@
-import { useEffect, useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { AnimatedHeadline } from './AnimatedHeadline';
-import { ScrollIndicator } from './ScrollIndicator';
-import { FloatingProducts } from './FloatingProducts';
-import heroImage from '@/assets/hero-main.jpg';
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { AnimatedHeadline } from "./AnimatedHeadline";
+import { ScrollIndicator } from "./ScrollIndicator";
+import { FloatingProducts } from "./FloatingProducts";
+import heroImage from "@/assets/hero-main.jpg";
 
 export const HeroSection = () => {
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <section className="relative h-screen overflow-hidden bg-background">
+    <section className="relative min-h-screen overflow-hidden bg-background pt-20 lg:pt-24">
       {/* Background with parallax */}
-      <div 
+      <div
         className="absolute inset-0 parallax-bg"
         style={{
           transform: `translateY(${scrollY * 0.5}px)`,
@@ -36,7 +36,7 @@ export const HeroSection = () => {
 
       {/* Content */}
       <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4">
-        <div 
+        <div
           className="mb-8 parallax-front"
           style={{
             transform: `translateY(${scrollY * -0.2}px)`,
@@ -52,26 +52,26 @@ export const HeroSection = () => {
           />
         </div>
 
-        <p 
+        <p
           className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-2xl parallax-front"
           style={{
             transform: `translateY(${scrollY * -0.1}px)`,
-            animationDelay: '2s',
+            animationDelay: "2s",
             opacity: 0,
-            animation: 'fade-in 1s ease-out 2s forwards',
+            animation: "fade-in 1s ease-out 2s forwards",
           }}
         >
           Discover our exclusive collection of premium fashion and accessories
         </p>
 
-        <Button 
+        <Button
           size="lg"
           className="hero-button animate-pulse-soft text-xl px-12 py-6 font-semibold tracking-wider uppercase parallax-front"
           style={{
             transform: `translateY(${scrollY * -0.15}px)`,
-            animationDelay: '2.5s',
+            animationDelay: "2.5s",
             opacity: 0,
-            animation: 'fade-in 1s ease-out 2.5s forwards',
+            animation: "fade-in 1s ease-out 2.5s forwards",
           }}
         >
           Shop Now
