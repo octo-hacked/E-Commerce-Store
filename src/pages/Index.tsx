@@ -16,6 +16,7 @@ const Index = () => {
 
       <ProductPageSection />
       <BrandStorySection />
+      <CartCheckoutSection />
     </div>
   );
 };
