@@ -23,6 +23,23 @@
     -ms-text-size-adjust: 100%;
   }
 
+  /* Navbar optimizations */
+  .modern-navbar {
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .navbar-backdrop {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .navbar-menu-item {
+    tap-highlight-color: transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   /* Product page section optimizations */
   .product-page-section {
     transform: translateZ(0);
