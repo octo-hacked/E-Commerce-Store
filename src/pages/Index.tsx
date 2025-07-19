@@ -37,6 +37,10 @@ const Index = () => {
     >
       <div className="min-h-screen bg-background">
         <CustomCursor />
+        <ModernNavbar
+          cartItemCount={cartItemCount}
+          onCartOpen={handleCartOpen}
+        />
         <HeroSection />
         <ProductCarousel />
         <ProductGrid />
