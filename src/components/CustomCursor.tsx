@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 interface Sparkle {
   id: number;
@@ -16,8 +16,8 @@ export const CustomCursor = () => {
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
-      
-      // Create sparkle trail
+
+      // Create sparkle trail with consistent frequency
       const newSparkle: Sparkle = {
         id: sparkleId,
         x: e.clientX,
@@ -25,32 +25,34 @@ export const CustomCursor = () => {
         opacity: 1,
         scale: Math.random() * 0.5 + 0.5,
       };
-      
-      setSparkles(prev => [...prev.slice(-20), newSparkle]);
-      setSparkleId(prev => prev + 1);
+
+      setSparkles((prev) => [...prev.slice(-20), newSparkle]);
+      setSparkleId((prev) => prev + 1);
     };
 
     const handleMouseLeave = () => {
       setSparkles([]);
     };
 
-    document.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('mouseleave', handleMouseLeave);
+    document.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
-      document.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseleave', handleMouseLeave);
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseleave", handleMouseLeave);
     };
   }, [sparkleId]);
 
   useEffect(() => {
     const fadeSparkles = setInterval(() => {
-      setSparkles(prev => 
-        prev.map(sparkle => ({
-          ...sparkle,
-          opacity: sparkle.opacity - 0.1,
-          scale: sparkle.scale * 0.95,
-        })).filter(sparkle => sparkle.opacity > 0)
+      setSparkles((prev) =>
+        prev
+          .map((sparkle) => ({
+            ...sparkle,
+            opacity: sparkle.opacity - 0.1,
+            scale: sparkle.scale * 0.95,
+          }))
+          .filter((sparkle) => sparkle.opacity > 0),
       );
     }, 50);
 
@@ -59,7 +61,7 @@ export const CustomCursor = () => {
 
   return (
     <>
-      {/* Main cursor */}
+      {/* Main cursor - always the same appearance */}
       <div
         className="cursor-sparkle w-6 h-6 rounded-full bg-gradient-to-r from-primary to-accent opacity-80"
         style={{
@@ -67,7 +69,7 @@ export const CustomCursor = () => {
           top: mousePosition.y - 12,
         }}
       />
-      
+
       {/* Sparkle trail */}
       {sparkles.map((sparkle) => (
         <div
@@ -78,7 +80,7 @@ export const CustomCursor = () => {
             top: sparkle.y - 4,
             opacity: sparkle.opacity,
             transform: `scale(${sparkle.scale})`,
-            transition: 'all 0.1s ease-out',
+            transition: "all 0.1s ease-out",
           }}
         />
       ))}
