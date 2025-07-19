@@ -8,7 +8,7 @@ import { BrandStorySection } from "@/components/BrandStorySection";
 import { CartCheckoutSection } from "@/components/CartCheckoutSection";
 import { SocialProofSection } from "@/components/SocialProofSection";
 import { MobileResponsiveLayout } from "@/components/MobileResponsiveLayout";
-import { OptimizedNavbar } from "@/components/OptimizedNavbar";
+import { UltraNavbar } from "@/components/UltraNavbar";
 
 const Index = () => {
   const [cartItemCount, setCartItemCount] = useState(3); // Mock cart count
