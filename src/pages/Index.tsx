@@ -10,18 +10,41 @@ import { SocialProofSection } from "@/components/SocialProofSection";
 import { MobileResponsiveLayout } from "@/components/MobileResponsiveLayout";
 
 const Index = () => {
-  return (
-    <div className="min-h-screen bg-background">
-      <CustomCursor />
-      <HeroSection />
-      <ProductCarousel />
-      <ProductGrid />
+  const [cartItemCount, setCartItemCount] = useState(3); // Mock cart count
+  const [isCartOpen, setIsCartOpen] = useState(false);
 
-      <ProductPageSection />
-      <BrandStorySection />
-      <SocialProofSection />
-      <CartCheckoutSection />
-    </div>
+  const handleRefresh = async () => {
+    // Simulate refresh action
+    return new Promise<void>((resolve) => {
+      setTimeout(() => {
+        console.log("Page refreshed!");
+        resolve();
+      }, 1500);
+    });
+  };
+
+  const handleCartOpen = () => {
+    setIsCartOpen(true);
+  };
+
+  return (
+    <MobileResponsiveLayout
+      enablePullToRefresh={true}
+      onRefresh={handleRefresh}
+      cartItemCount={cartItemCount}
+      onCartOpen={handleCartOpen}
+    >
+      <div className="min-h-screen bg-background">
+        <CustomCursor />
+        <HeroSection />
+        <ProductCarousel />
+        <ProductGrid />
+        <ProductPageSection />
+        <BrandStorySection />
+        <SocialProofSection />
+        <CartCheckoutSection />
+      </div>
+    </MobileResponsiveLayout>
   );
 };
 
