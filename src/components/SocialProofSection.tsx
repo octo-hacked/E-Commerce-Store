@@ -212,7 +212,7 @@ const InstagramPhoto = ({ photo, index }: { photo: any; index: number }) => {
 
   return (
     <motion.div
-      className="relative aspect-square bg-muted rounded-lg overflow-hidden cursor-pointer group"
+      className="relative aspect-square bg-muted rounded-lg overflow-hidden group"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
