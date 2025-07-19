@@ -124,9 +124,18 @@ export const ProductPageSection = () => {
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [currentPrice, setCurrentPrice] = useState(productData.price);
   const [isAddingToCart, setIsAddingToCart] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
+
+  // Detect mobile devices
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
