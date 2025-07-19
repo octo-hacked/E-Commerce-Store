@@ -17,7 +17,7 @@ export const HeroSection = () => {
   }, []);
 
   return (
-    <section className="relative h-[calc(100vh-40px)] overflow-hidden bg-background pt-20 lg:pt-24">
+    <section className="relative min-h-screen overflow-hidden bg-background pt-20 lg:pt-24">
       {/* Background with enhanced parallax */}
       <div
         className="absolute inset-0 parallax-bg"
@@ -51,7 +51,7 @@ export const HeroSection = () => {
       </div>
 
       {/* Main content - perfectly centered */}
-      <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4">
+      <div className="relative z-10 min-h-screen flex flex-col justify-center items-center text-center px-4">
         <div className="max-w-6xl mx-auto">
           {/* Premium badge */}
           <div

@@ -165,7 +165,7 @@ export const TouchGestureHandler = ({
   return (
     <motion.div
       ref={constraintsRef}
-      className={`relative overflow-hidden cursor-interactive ${className}`}
+      className={`relative overflow-hidden cursor-pointer ${className}`}
       style={{ x, y, opacity }}
       drag
       dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
