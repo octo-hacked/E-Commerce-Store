@@ -23,6 +23,22 @@
     -ms-text-size-adjust: 100%;
   }
 
+  /* Product page section optimizations */
+  .product-page-section {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  .product-image-gallery {
+    transform: translateZ(0);
+    will-change: auto;
+  }
+
+  .product-details {
+    transform: translateZ(0);
+  }
+
   /* Prevent horizontal scroll */
   body {
     overflow-x: hidden;
