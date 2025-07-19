@@ -14,6 +14,7 @@ const Index = () => {
       <ProductGrid />
 
       <ProductPageSection />
+      <BrandStorySection />
     </div>
   );
 };
