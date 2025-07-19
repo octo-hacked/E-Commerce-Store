@@ -130,8 +130,35 @@
   }
 
   body {
-    @apply bg-background text-foreground font-['Inter'];
+    @apply bg-background text-foreground font-['Inter'] cursor-none;
     overflow-x: hidden;
+  }
+
+  /* Custom Cursor - Always consistent */
+  .cursor-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+  }
+
+  .sparkle-trail {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* Ensure no cursor changes throughout the site */
+  *,
+  *:hover,
+  *:focus,
+  *:active,
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    cursor: none !important;
   }
 }
 
