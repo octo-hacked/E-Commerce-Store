@@ -141,6 +141,22 @@ export const ProductPageSection = () => {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
+  // Calculate section heights for better scroll sync
+  useEffect(() => {
+    const calculateHeights = () => {
+      if (galleryRef.current && detailsRef.current && !isMobile) {
+        const galleryRect = galleryRef.current.getBoundingClientRect();
+        const detailsRect = detailsRef.current.getBoundingClientRect();
+        setGalleryHeight(galleryRect.height);
+        setDetailsHeight(detailsRect.height);
+      }
+    };
+
+    calculateHeights();
+    window.addEventListener("resize", calculateHeights);
+    return () => window.removeEventListener("resize", calculateHeights);
+  }, [isMobile]);
+
   // Optimize scroll performance on mobile
   useEffect(() => {
     if (isMobile && containerRef.current) {
