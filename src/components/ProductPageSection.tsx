@@ -251,9 +251,6 @@ export const ProductPageSection = () => {
             style={{
               y: isMobile ? 0 : imageY,
               willChange: isMobile ? "auto" : "transform",
-              position: isMobile ? "relative" : "sticky",
-              top: isMobile ? "auto" : "2rem",
-              alignSelf: "start",
             }}
           >
             {/* Main Image */}
