@@ -318,7 +318,7 @@ export const ProductPageSection = () => {
           </motion.div>
 
           {/* Product Details */}
-          <div className="space-y-8">
+          <div className="space-y-8 product-details">
             {/* Header */}
             <div>
               <div className="flex items-center gap-2 mb-2">
