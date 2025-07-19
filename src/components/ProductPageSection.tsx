@@ -137,6 +137,17 @@ export const ProductPageSection = () => {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
+  // Optimize scroll performance on mobile
+  useEffect(() => {
+    if (isMobile && containerRef.current) {
+      const container = containerRef.current;
+      container.style.scrollBehavior = "smooth";
+      container.style.transform = "translateZ(0)";
+      container.style.backfaceVisibility = "hidden";
+      container.style.perspective = "1000px";
+    }
+  }, [isMobile]);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
