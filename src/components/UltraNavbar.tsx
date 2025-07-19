@@ -85,7 +85,7 @@ const NavItem = ({
 }) => (
   <div className="relative group">
     <motion.button
-      className="relative text-foreground/80 hover:text-primary transition-colors duration-200 font-medium flex items-center gap-1 navbar-item"
+      className="relative text-foreground/80 hover:text-primary transition-colors duration-200 font-medium flex items-center gap-1 navbar-item pr-6"
       onClick={() => onClick(item.href)}
       whileHover={{ y: -1 }}
       transition={{ duration: 0.15, ease: "easeOut" }}
