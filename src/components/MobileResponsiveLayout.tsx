@@ -284,9 +284,7 @@ export const useTouch = () => {
 };
 
 // Mobile-optimized button component
-export const MobileButton = motion.button.withConfig({
-  shouldForwardProp: (prop) => prop !== "ripple" && prop !== "bounce",
-});
+export const MobileButton = motion.button;
 
 // Mobile-optimized card component
 export const MobileCard = ({
