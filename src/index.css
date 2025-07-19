@@ -130,22 +130,8 @@
   }
 
   body {
-    @apply bg-background text-foreground font-['Inter'] cursor-none;
+    @apply bg-background text-foreground font-['Inter'];
     overflow-x: hidden;
-  }
-
-  /* Custom Cursor */
-  .cursor-sparkle {
-    position: fixed;
-    pointer-events: none;
-    z-index: 9999;
-    mix-blend-mode: difference;
-  }
-
-  .sparkle-trail {
-    position: fixed;
-    pointer-events: none;
-    z-index: 9998;
   }
 }
 
