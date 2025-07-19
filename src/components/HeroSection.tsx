@@ -51,7 +51,7 @@ export const HeroSection = () => {
       </div>
 
       {/* Main content - perfectly centered */}
-      <div className="relative z-10 min-h-screen flex flex-col justify-center items-center text-center px-4">
+      <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4">
         <div className="max-w-6xl mx-auto">
           {/* Premium badge */}
           <div
