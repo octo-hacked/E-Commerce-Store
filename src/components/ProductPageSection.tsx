@@ -211,10 +211,11 @@ export const ProductPageSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20">
           {/* Sticky Image Gallery */}
           <motion.div
-            className="lg:sticky lg:top-8 h-fit"
+            className={isMobile ? "relative" : "sticky top-8 h-fit"}
             style={{
-              y: imageY,
-              willChange: "transform", // Optimize for performance
+              y: isMobile ? 0 : imageY,
+              willChange: isMobile ? "auto" : "transform",
+              transform: "translateZ(0)", // Force hardware acceleration
             }}
           >
             {/* Main Image */}
