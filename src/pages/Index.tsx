@@ -5,6 +5,7 @@ import { ProductGrid } from "@/components/ProductGrid";
 import { ProductPageSection } from "@/components/ProductPageSection";
 import { BrandStorySection } from "@/components/BrandStorySection";
 import { CartCheckoutSection } from "@/components/CartCheckoutSection";
+import { SocialProofSection } from "@/components/SocialProofSection";
 
 const Index = () => {
   return (
