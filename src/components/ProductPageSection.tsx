@@ -125,9 +125,13 @@ export const ProductPageSection = () => {
   const [currentPrice, setCurrentPrice] = useState(productData.price);
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [galleryHeight, setGalleryHeight] = useState(0);
+  const [detailsHeight, setDetailsHeight] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const detailsRef = useRef<HTMLDivElement>(null);
 
   // Detect mobile devices
   useEffect(() => {
