@@ -131,14 +131,14 @@ export const UltraNavbar = ({ cartItemCount = 0, onCartOpen }: NavbarProps) => {
       setHasScrolled(scrollY > 50);
 
       // Show/hide navbar based on scroll direction and position
-      if (scrollY < 100) {
+      if (scrollY < 80) {
         setIsVisible(true);
       } else {
         setIsVisible(direction === "up");
       }
     }, []),
-    threshold: 15,
-    throttleMs: 16,
+    threshold: 5, // Reduced from 15 to 5 for faster response
+    throttleMs: 8, // Reduced from 16 to 8 for more frequent updates
   });
 
   // Mobile detection with debounce
