@@ -130,11 +130,15 @@ export const ProductPageSection = () => {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start end", "end start"],
+    offset: ["start start", "end end"],
   });
 
-  // Sticky effect for image gallery
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, -100]);
+  // Smooth sticky effect for image gallery (disabled on mobile)
+  const imageY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [0, window.innerWidth < 768 ? 0 : -50], // No parallax on mobile
+  );
 
   // Handle mouse movement for zoom
   const handleMouseMove = (e: React.MouseEvent) => {
