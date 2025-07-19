@@ -240,7 +240,7 @@ export const UltraNavbar = ({ cartItemCount = 0, onCartOpen }: NavbarProps) => {
 
             {/* Desktop Navigation */}
             {!isMobile && (
-              <div className="hidden lg:flex items-center space-x-8">
+              <div className="hidden lg:flex items-center space-x-10">
                 {navigationItems}
               </div>
             )}
