@@ -99,16 +99,16 @@ export const HeroSection = () => {
           >
             <AnimatedHeadline
               text="ELEVATE YOUR STYLE"
-              className="text-5xl md:text-7xl lg:text-8xl xl:text-9xl text-gradient-primary mb-6 font-bold tracking-tight"
+              className="text-3xl md:text-7xl lg:text-8xl xl:text-9xl text-gradient-primary mb-4 md:mb-6 font-bold tracking-tight"
             />
             <div className="md:hidden">
               <AnimatedHeadline
                 text="Luxury"
-                className="text-2xl text-white/90 font-light tracking-wide"
+                className="text-xl text-white/90 font-light tracking-wide"
               />
               <AnimatedHeadline
                 text="Redefined"
-                className="text-2xl text-white/90 font-light tracking-wide"
+                className="text-xl text-white/90 font-light tracking-wide"
               />
             </div>
             <div className="hidden md:block">
@@ -121,18 +121,18 @@ export const HeroSection = () => {
 
           {/* Premium description */}
           <div
-            className="mb-12 parallax-front"
+            className="mb-6 md:mb-12 parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.1}px)`,
             }}
           >
-            <p className="text-lg md:text-xl lg:text-2xl text-white/80 mb-6 max-w-3xl mx-auto font-light leading-relaxed">
+            <p className="text-sm md:text-lg lg:text-xl text-white/80 mb-4 md:mb-6 max-w-3xl mx-auto font-light leading-relaxed">
               Discover our exclusive collection of premium fashion and
               accessories crafted for the discerning individual
             </p>
 
             {/* Trust indicators */}
-            <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-white/60">
+            <div className="flex flex-wrap justify-center items-center gap-3 md:gap-6 text-xs md:text-sm text-white/60">
               <div className="flex items-center gap-2">
                 <Star className="w-4 h-4 text-amber-400" />
                 <span>Curated Excellence</span>
