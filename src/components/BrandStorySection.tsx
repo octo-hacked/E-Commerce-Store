@@ -516,7 +516,7 @@ export const BrandStorySection = () => {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-4 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 max-w-6xl mx-auto px-4 md:px-0">
             {craftingProcess.map((step, index) => (
               <ProcessStep
                 key={index}
