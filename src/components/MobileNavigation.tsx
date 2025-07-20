@@ -34,20 +34,25 @@ interface MobileNavProps {
 
 const menuItems = [
   { icon: <Home className="w-6 h-6" />, label: "Home", href: "#" },
-  { icon: <Search className="w-6 h-6" />, label: "Search", href: "#search" },
   {
     icon: <Package className="w-6 h-6" />,
-    label: "Products",
-    href: "#products",
+    label: "Collections",
+    href: "#collections",
   },
-  { icon: <Heart className="w-6 h-6" />, label: "Wishlist", href: "#wishlist" },
-  { icon: <User className="w-6 h-6" />, label: "Profile", href: "#profile" },
   {
-    icon: <Settings className="w-6 h-6" />,
-    label: "Settings",
-    href: "#settings",
+    icon: <Star className="w-6 h-6" />,
+    label: "New Arrivals",
+    href: "#new",
+    badge: "New",
   },
-  { icon: <HelpCircle className="w-6 h-6" />, label: "Help", href: "#help" },
+  {
+    icon: <Heart className="w-6 h-6" />,
+    label: "Sale",
+    href: "#sale",
+    badge: "Hot",
+  },
+  { icon: <User className="w-6 h-6" />, label: "About", href: "#about" },
+  { icon: <Phone className="w-6 h-6" />, label: "Contact", href: "#contact" },
 ];
 
 const RippleButton = ({
