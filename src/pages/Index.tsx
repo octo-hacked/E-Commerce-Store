@@ -42,19 +42,33 @@ const Index = () => {
         cartItemCount={cartItemCount}
         onCartOpen={handleCartOpen}
       >
-        <div className="min-h-screen bg-background">
+                <div className="min-h-screen bg-background" data-scroll-section>
           <CustomCursor />
           <UltraNavbar
             cartItemCount={cartItemCount}
             onCartOpen={handleCartOpen}
           />
-          <HeroSection />
-          <ProductCarousel />
-          <ProductGrid />
-          <ProductPageSection />
-          <BrandStorySection />
-          <SocialProofSection />
-          <CartCheckoutSection />
+          <div data-scroll data-scroll-speed="-1">
+            <HeroSection />
+          </div>
+          <div data-scroll data-scroll-speed="0.5">
+            <ProductCarousel />
+          </div>
+          <div data-scroll data-scroll-speed="0.8">
+            <ProductGrid />
+          </div>
+          <div data-scroll data-scroll-speed="0.6">
+            <ProductPageSection />
+          </div>
+          <div data-scroll data-scroll-speed="0.4">
+            <BrandStorySection />
+          </div>
+          <div data-scroll data-scroll-speed="0.7">
+            <SocialProofSection />
+          </div>
+          <div data-scroll data-scroll-speed="0.5">
+            <CartCheckoutSection />
+          </div>
         </div>
       </MobileResponsiveLayout>
     </ErrorBoundary>
