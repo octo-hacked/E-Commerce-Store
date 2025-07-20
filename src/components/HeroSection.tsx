@@ -51,7 +51,7 @@ export const HeroSection = () => {
       </div>
 
       {/* Main content - perfectly centered */}
-      <div className="relative z-10 min-h-screen flex flex-col justify-center items-center text-center px-4">
+      <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4">
         <div className="max-w-6xl mx-auto">
           {/* Premium badge */}
           <div
@@ -185,8 +185,10 @@ export const HeroSection = () => {
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <ScrollIndicator />
+      {/* Scroll indicator - positioned at absolute bottom */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+        <ScrollIndicator />
+      </div>
     </section>
   );
 };
