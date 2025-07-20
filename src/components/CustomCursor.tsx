@@ -15,11 +15,6 @@ export const CustomCursor = () => {
   const [sparkleId, setSparkleId] = useState(0);
   const isMobile = useIsMobile();
 
-  // Don't render custom cursor on mobile
-  if (isMobile) {
-    return null;
-  }
-
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
