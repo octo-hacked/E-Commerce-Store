@@ -20,15 +20,16 @@ export const CustomCursor = () => {
       setMousePosition({ x: e.clientX, y: e.clientY });
 
       // Create sparkle trail with consistent frequency
-      const newSparkle: Sparkle = {
-        id: sparkleId,
-        x: e.clientX,
-        y: e.clientY,
-        opacity: 1,
-        scale: Math.random() * 0.5 + 0.5,
-      };
-
-      setSparkles((prev) => [...prev.slice(-20), newSparkle]);
+      setSparkles((prev) => {
+        const newSparkle: Sparkle = {
+          id: sparkleId,
+          x: e.clientX,
+          y: e.clientY,
+          opacity: 1,
+          scale: Math.random() * 0.5 + 0.5,
+        };
+        return [...prev.slice(-19), newSparkle]; // Keep 19 + new one = 20 total
+      });
       setSparkleId((prev) => prev + 1);
     };
 
