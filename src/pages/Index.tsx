@@ -15,8 +15,11 @@ import { MobileResponsiveLayout } from "@/components/MobileResponsiveLayout";
 import { UltraNavbar } from "@/components/UltraNavbar";
 
 const Index = () => {
-  const [cartItemCount, setCartItemCount] = useState(3); // Mock cart count
+    const [cartItemCount, setCartItemCount] = useState(3); // Mock cart count
   const [isCartOpen, setIsCartOpen] = useState(false);
+
+  // Enable ultra-smooth scrolling
+  useSmoothScroll();
 
   
 
