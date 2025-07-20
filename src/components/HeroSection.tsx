@@ -158,18 +158,18 @@ export const HeroSection = () => {
               transform: `translateY(${scrollY * -0.15}px)`,
             }}
           >
-                        <Button
+                                    <Button
               size="lg"
-              className="hero-button bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-black text-sm md:text-lg px-6 md:px-12 py-3 md:py-6 font-semibold tracking-wider uppercase border-0 shadow-2xl hover:shadow-amber-500/25 transition-all duration-300 w-full max-w-xs md:w-auto"
+              className="hero-button bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-black text-sm md:text-lg px-8 md:px-12 py-4 md:py-6 font-semibold tracking-wider uppercase border-0 shadow-2xl hover:shadow-amber-500/25 transition-all duration-300"
             >
-              <Sparkles className="w-4 h-4 mr-2" />
+              <Sparkles className="w-5 h-5 mr-2" />
               Shop Collection
             </Button>
 
             <Button
               variant="outline"
               size="lg"
-              className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20 hover:border-white/50 text-sm md:text-lg px-6 md:px-12 py-3 md:py-6 font-medium tracking-wider uppercase transition-all duration-300 w-full max-w-xs md:w-auto"
+              className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20 hover:border-white/50 text-sm md:text-lg px-8 md:px-12 py-4 md:py-6 font-medium tracking-wider uppercase transition-all duration-300"
             >
               View Catalog
             </Button>
