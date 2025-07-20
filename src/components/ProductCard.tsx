@@ -77,7 +77,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   return (
     <motion.div
       ref={cardRef}
-      className="relative min-w-[320px] h-[450px] perspective-1000"
+      className="relative min-w-[280px] md:min-w-[320px] h-[400px] md:h-[450px] perspective-1000"
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
