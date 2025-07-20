@@ -47,7 +47,7 @@ export const CustomCursor = () => {
       document.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, [sparkleId]);
+  }, []); // No dependencies needed since we use internal counter
 
   useEffect(() => {
     let fadeSparkles: NodeJS.Timeout;
