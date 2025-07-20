@@ -253,7 +253,7 @@ export const ProductGrid = () => {
         </div>
 
         {/* Product Grid - Mobile: 2 columns, Desktop: 3-4 columns */}
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-6">
+                <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-6">
           {filteredProducts.map((product, index) => (
             <GridProductCard
               key={product.id}
