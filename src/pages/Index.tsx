@@ -31,27 +31,29 @@ const Index = () => {
   };
 
   return (
-    <MobileResponsiveLayout
-      enablePullToRefresh={true}
-      onRefresh={handleRefresh}
-      cartItemCount={cartItemCount}
-      onCartOpen={handleCartOpen}
-    >
-      <div className="min-h-screen bg-background">
-        <CustomCursor />
-        <UltraNavbar
-          cartItemCount={cartItemCount}
-          onCartOpen={handleCartOpen}
-        />
-        <HeroSection />
-        <ProductCarousel />
-        <ProductGrid />
-        <ProductPageSection />
-        <BrandStorySection />
-        <SocialProofSection />
-        <CartCheckoutSection />
-      </div>
-    </MobileResponsiveLayout>
+    <ErrorBoundary>
+      <MobileResponsiveLayout
+        enablePullToRefresh={true}
+        onRefresh={handleRefresh}
+        cartItemCount={cartItemCount}
+        onCartOpen={handleCartOpen}
+      >
+        <div className="min-h-screen bg-background">
+          <CustomCursor />
+          <UltraNavbar
+            cartItemCount={cartItemCount}
+            onCartOpen={handleCartOpen}
+          />
+          <HeroSection />
+          <ProductCarousel />
+          <ProductGrid />
+          <ProductPageSection />
+          <BrandStorySection />
+          <SocialProofSection />
+          <CartCheckoutSection />
+        </div>
+      </MobileResponsiveLayout>
+    </ErrorBoundary>
   );
 };
 
