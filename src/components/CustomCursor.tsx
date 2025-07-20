@@ -21,8 +21,9 @@ export const CustomCursor = () => {
 
       // Create sparkle trail with consistent frequency
       setSparkles((prev) => {
+        const uniqueId = sparkleId + Date.now(); // Ensure absolutely unique ID
         const newSparkle: Sparkle = {
-          id: sparkleId,
+          id: uniqueId,
           x: e.clientX,
           y: e.clientY,
           opacity: 1,
