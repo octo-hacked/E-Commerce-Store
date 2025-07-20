@@ -130,8 +130,28 @@
   }
 
   body {
-    @apply bg-background text-foreground font-['Inter'] cursor-none;
+    @apply bg-background text-foreground font-['Inter'];
     overflow-x: hidden;
+  }
+
+  /* Hide cursor only on desktop */
+  @media (min-width: 768px) {
+    body {
+      cursor: none;
+    }
+
+    /* Ensure no cursor changes throughout the site on desktop */
+    *,
+    *:hover,
+    *:focus,
+    *:active,
+    button,
+    a,
+    input,
+    select,
+    textarea {
+      cursor: none !important;
+    }
   }
 
   /* Custom Cursor - Always consistent */
@@ -146,19 +166,6 @@
     position: fixed;
     pointer-events: none;
     z-index: 9998;
-  }
-
-  /* Ensure no cursor changes throughout the site */
-  *,
-  *:hover,
-  *:focus,
-  *:active,
-  button,
-  a,
-  input,
-  select,
-  textarea {
-    cursor: none !important;
   }
 }
 
