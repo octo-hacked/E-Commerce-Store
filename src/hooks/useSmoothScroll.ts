@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 
 export const useSmoothScroll = () => {
   useEffect(() => {
-    // Enhanced smooth scrolling with momentum
-    const smoothScroll = (target: Element, duration: number = 800) => {
+        // Enhanced smooth scrolling with momentum
+    const smoothScroll = (target: Element, duration: number = 400) => {
       const targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
       const startPosition = window.pageYOffset;
       const distance = targetPosition - startPosition;
