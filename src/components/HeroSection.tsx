@@ -157,7 +157,7 @@ export const HeroSection = () => {
           >
             <Button
               size="lg"
-              className="hero-button bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-black text-lg px-12 py-6 font-semibold tracking-wider uppercase border-0 shadow-2xl hover:shadow-amber-500/25 transition-all duration-300"
+              className="hero-button bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-black text-sm md:text-lg px-8 md:px-12 py-4 md:py-6 font-semibold tracking-wider uppercase border-0 shadow-2xl hover:shadow-amber-500/25 transition-all duration-300"
             >
               <Sparkles className="w-5 h-5 mr-2" />
               Shop Collection
@@ -166,7 +166,7 @@ export const HeroSection = () => {
             <Button
               variant="outline"
               size="lg"
-              className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20 hover:border-white/50 text-lg px-12 py-6 font-medium tracking-wider uppercase transition-all duration-300"
+              className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20 hover:border-white/50 text-sm md:text-lg px-8 md:px-12 py-4 md:py-6 font-medium tracking-wider uppercase transition-all duration-300"
             >
               View Catalog
             </Button>
@@ -180,26 +180,26 @@ export const HeroSection = () => {
             }}
           >
             <div className="text-center">
-              <div className="text-2xl md:text-3xl font-bold text-white mb-1">
+              <div className="text-lg md:text-2xl lg:text-3xl font-bold text-white mb-1">
                 50K+
               </div>
-              <div className="text-sm text-white/60 uppercase tracking-wider">
+              <div className="text-xs md:text-sm text-white/60 uppercase tracking-wider">
                 Happy Clients
               </div>
             </div>
             <div className="text-center">
-              <div className="text-2xl md:text-3xl font-bold text-white mb-1">
+              <div className="text-lg md:text-2xl lg:text-3xl font-bold text-white mb-1">
                 500+
               </div>
-              <div className="text-sm text-white/60 uppercase tracking-wider">
+              <div className="text-xs md:text-sm text-white/60 uppercase tracking-wider">
                 Premium Items
               </div>
             </div>
             <div className="text-center">
-              <div className="text-2xl md:text-3xl font-bold text-white mb-1">
+              <div className="text-lg md:text-2xl lg:text-3xl font-bold text-white mb-1">
                 15+
               </div>
-              <div className="text-sm text-white/60 uppercase tracking-wider">
+              <div className="text-xs md:text-sm text-white/60 uppercase tracking-wider">
                 Years Legacy
               </div>
             </div>
