@@ -211,10 +211,10 @@ export const ProductGrid = () => {
 
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-12 md:mb-16 gap-6 md:gap-0">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 md:mb-16 gap-4 md:gap-0">
           <div className="text-center md:text-left">
             <motion.h2
-              className="text-3xl md:text-5xl lg:text-6xl font-display font-bold text-gradient-primary mb-2 md:mb-4"
+              className="text-2xl md:text-5xl lg:text-6xl font-display font-bold text-gradient-primary mb-1 md:mb-4"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
