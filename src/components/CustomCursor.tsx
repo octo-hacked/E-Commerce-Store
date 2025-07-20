@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface Sparkle {
   id: number;
@@ -12,6 +13,12 @@ export const CustomCursor = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [sparkles, setSparkles] = useState<Sparkle[]>([]);
   const [sparkleId, setSparkleId] = useState(0);
+  const isMobile = useIsMobile();
+
+  // Don't render custom cursor on mobile
+  if (isMobile) {
+    return null;
+  }
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
