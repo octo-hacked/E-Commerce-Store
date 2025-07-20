@@ -70,7 +70,7 @@ export const HeroSection = () => {
       </div>
 
       {/* Main content - perfectly centered */}
-      <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4 md:-mt-10 pb-32 md:pb-0 pt-8 md:pt-0">
+      <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4 md:-mt-10 pb-24 md:pb-0 pt-4 md:pt-0">
         <div className="max-w-6xl mx-auto">
           {/* Premium badge */}
           <div
@@ -78,8 +78,6 @@ export const HeroSection = () => {
             style={{
               transform: `translateY(${scrollY * -0.25}px)`,
               willChange: "transform",
-              opacity: 0,
-              animation: "fade-in 1s ease-out 0.5s forwards",
             }}
           >
             <Badge
@@ -126,9 +124,6 @@ export const HeroSection = () => {
             className="mb-12 parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.1}px)`,
-              animationDelay: "2s",
-              opacity: 0,
-              animation: "fade-in 1s ease-out 2s forwards",
             }}
           >
             <p className="text-lg md:text-xl lg:text-2xl text-white/80 mb-6 max-w-3xl mx-auto font-light leading-relaxed">
@@ -158,9 +153,6 @@ export const HeroSection = () => {
             className="flex flex-col sm:flex-row gap-4 justify-center items-center parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.15}px)`,
-              animationDelay: "2.5s",
-              opacity: 0,
-              animation: "fade-in 1s ease-out 2.5s forwards",
             }}
           >
             <Button
@@ -182,12 +174,9 @@ export const HeroSection = () => {
 
           {/* Premium stats */}
           <div
-            className="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto parallax-front"
+            className="mt-8 md:mt-16 grid grid-cols-3 gap-4 md:gap-8 max-w-2xl mx-auto parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.05}px)`,
-              animationDelay: "3s",
-              opacity: 0,
-              animation: "fade-in 1s ease-out 3s forwards",
             }}
           >
             <div className="text-center">
@@ -219,7 +208,7 @@ export const HeroSection = () => {
       </div>
 
       {/* Scroll indicator - positioned at absolute bottom */}
-      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-20">
+      <div className="absolute bottom-16 md:bottom-4 left-1/2 transform -translate-x-1/2 z-20">
         <ScrollIndicator />
       </div>
     </section>
