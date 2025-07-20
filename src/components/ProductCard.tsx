@@ -19,7 +19,6 @@ interface ProductCardProps {
 export const ProductCard = ({ product }: ProductCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
-  const [animatedPrice, setAnimatedPrice] = useState(product.price);
   const [ripples, setRipples] = useState<
     Array<{ id: number; x: number; y: number }>
   >([]);
@@ -37,19 +36,6 @@ export const ProductCard = ({ product }: ProductCardProps) => {
     stiffness: 300,
     damping: 30,
   });
-
-  // Price animation effect
-  useEffect(() => {
-    if (isHovered) {
-      const timer = setTimeout(() => {
-        setAnimatedPrice(product.price * 1.1); // Increase price by 10%
-        setTimeout(() => {
-          setAnimatedPrice(product.price); // Return to original
-        }, 1000);
-      }, 500);
-      return () => clearTimeout(timer);
-    }
-  }, [isHovered, product.price]);
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
@@ -91,7 +77,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   return (
     <motion.div
       ref={cardRef}
-      className="relative min-w-[320px] h-[450px] perspective-1000"
+      className="relative min-w-[280px] md:min-w-[320px] h-[400px] md:h-[450px] perspective-1000"
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
@@ -117,7 +103,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         )}
 
         {/* Product Image */}
-        <div className="relative h-64 overflow-hidden">
+        <div className="relative h-48 md:h-64 overflow-hidden">
           {!isImageLoaded && (
             <div className="w-full h-full bg-muted animate-pulse">
               <div className="w-full h-full bg-gradient-to-r from-muted via-muted-foreground/10 to-muted animate-shimmer" />
@@ -144,22 +130,18 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         </div>
 
         {/* Product Info */}
-        <div className="p-6 space-y-4">
-          <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
+        <div className="p-4 md:p-6 space-y-3 md:space-y-4">
+          <h3 className="text-lg md:text-xl font-semibold text-foreground group-hover:text-primary transition-colors leading-tight">
             {product.name}
           </h3>
 
-          {/* Price with animation */}
+          {/* Price */}
           <div className="flex items-center gap-2">
-            <motion.span
-              className="text-2xl font-bold text-primary"
-              animate={{ scale: animatedPrice !== product.price ? 1.1 : 1 }}
-              transition={{ type: "spring", stiffness: 400, damping: 10 }}
-            >
-              ${animatedPrice.toFixed(2)}
-            </motion.span>
+            <span className="text-xl md:text-2xl font-bold text-primary">
+              ${product.price.toFixed(2)}
+            </span>
             {product.originalPrice && (
-              <span className="text-lg text-muted-foreground line-through">
+              <span className="text-sm md:text-lg text-muted-foreground line-through">
                 ${product.originalPrice}
               </span>
             )}

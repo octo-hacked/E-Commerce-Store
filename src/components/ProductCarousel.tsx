@@ -1,12 +1,14 @@
-import { useRef, useEffect, useState } from 'react';
-import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
-import { ProductCard } from './ProductCard';
-import product1 from '@/assets/product-1.jpg';
-import product2 from '@/assets/product-2.jpg';
-import product3 from '@/assets/product-3.jpg';
-import product4 from '@/assets/product-4.jpg';
-import product5 from '@/assets/product-5.jpg';
-import product6 from '@/assets/product-6.jpg';
+import { useRef, useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ProductCard } from "./ProductCard";
+import product1 from "@/assets/product-1.jpg";
+import product2 from "@/assets/product-2.jpg";
+import product3 from "@/assets/product-3.jpg";
+import product4 from "@/assets/product-4.jpg";
+import product5 from "@/assets/product-5.jpg";
+import product6 from "@/assets/product-6.jpg";
 
 const products = [
   {
@@ -15,14 +17,14 @@ const products = [
     price: 599.99,
     originalPrice: 799.99,
     image: product1,
-    badge: "Bestseller"
+    badge: "Bestseller",
   },
   {
     id: 2,
     name: "Premium Gold Watch",
     price: 1299.99,
     image: product2,
-    badge: "New"
+    badge: "New",
   },
   {
     id: 3,
@@ -36,7 +38,7 @@ const products = [
     name: "Diamond Necklace",
     price: 2499.99,
     image: product4,
-    badge: "Limited"
+    badge: "Limited",
   },
   {
     id: 5,
@@ -50,60 +52,68 @@ const products = [
     name: "Silk Scarf",
     price: 129.99,
     image: product6,
-    badge: "Trending"
+    badge: "Trending",
   },
 ];
 
 export const ProductCarousel = () => {
-  const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const velocity = useMotionValue(0);
-  
-  // Create momentum scrolling effect
-  const momentum = useTransform(x, (latest) => latest);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
+  // Initialize scroll button states when component mounts
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
+    const timer = setTimeout(() => {
+      checkScrollButtons();
+    }, 100); // Small delay to ensure DOM is ready
 
-    let rafId: number;
-    let lastTime = 0;
-    let lastX = x.get();
+    return () => clearTimeout(timer);
+  }, []);
 
-    const updateVelocity = (time: number) => {
-      if (lastTime) {
-        const dt = time - lastTime;
-        const dx = x.get() - lastX;
-        velocity.set(dx / dt);
-      }
-      lastTime = time;
-      lastX = x.get();
-      rafId = requestAnimationFrame(updateVelocity);
-    };
+  const checkScrollButtons = () => {
+    if (!containerRef.current) return;
 
-    rafId = requestAnimationFrame(updateVelocity);
+    const { scrollLeft, scrollWidth, clientWidth } = containerRef.current;
+    setCanScrollLeft(scrollLeft > 0);
+    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
+  };
 
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, [x, velocity]);
+  const scrollLeft = () => {
+    if (!containerRef.current) return;
+    const isMobile = window.innerWidth < 768;
+    const cardWidth = isMobile ? 280 : 320; // Match ProductCard min-width
+    const gap = isMobile ? 16 : 32; // Match gap-4 md:gap-8 (16px and 32px)
+    const scrollAmount = (cardWidth + gap) * 2; // Scroll exactly 2 cards + gaps
 
-  const handleDragEnd = () => {
-    setIsDragging(false);
-    
-    // Add momentum effect
-    const currentVelocity = velocity.get();
-    const currentX = x.get();
-    
-    if (Math.abs(currentVelocity) > 0.1) {
-      const finalX = currentX + currentVelocity * 100; // Momentum multiplier
-      
-      animate(x, finalX, {
-        type: "spring",
-        stiffness: 100,
-        damping: 20,
-        restDelta: 0.01,
+    containerRef.current.scrollBy({ left: -scrollAmount, behavior: "smooth" });
+    setTimeout(checkScrollButtons, 300);
+  };
+
+  const scrollRight = () => {
+    if (!containerRef.current) return;
+    const isMobile = window.innerWidth < 768;
+    const cardWidth = isMobile ? 280 : 320; // Match ProductCard min-width
+    const gap = isMobile ? 16 : 32; // Match gap-4 md:gap-8 (16px and 32px)
+    const scrollAmount = (cardWidth + gap) * 2; // Scroll exactly 2 cards + gaps
+
+    containerRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+    setTimeout(checkScrollButtons, 300);
+  };
+
+  // Prevent vertical scrolling when hovering over carousel
+  const handleWheel = (e: React.WheelEvent) => {
+    if (!containerRef.current) return;
+
+    // Only prevent default if scrolling horizontally or if we can scroll horizontally
+    if (
+      Math.abs(e.deltaX) > Math.abs(e.deltaY) ||
+      canScrollLeft ||
+      canScrollRight
+    ) {
+      e.preventDefault();
+      containerRef.current.scrollBy({
+        left: e.deltaY + e.deltaX,
+        behavior: "smooth",
       });
     }
   };
@@ -133,42 +143,55 @@ export const ProductCarousel = () => {
           </motion.p>
         </div>
 
-        {/* Carousel Container */}
-        <div 
-          ref={containerRef}
-          className="relative overflow-hidden cursor-grab active:cursor-grabbing"
-        >
-          <motion.div
-            className="flex gap-8 px-4"
-            style={{ x }}
-            drag="x"
-            dragElastic={0.1}
-            dragMomentum={false}
-            onDragStart={() => setIsDragging(true)}
-            onDragEnd={handleDragEnd}
-            dragConstraints={{
-              left: -(products.length * 340 - window.innerWidth + 100),
-              right: 0,
-            }}
-            whileTap={{ cursor: "grabbing" }}
+        {/* Navigation Buttons */}
+        <div className="flex justify-center gap-4 mb-8">
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={scrollLeft}
+            disabled={!canScrollLeft}
+            className="h-12 w-12 rounded-full"
           >
+            <ChevronLeft className="h-5 w-5" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={scrollRight}
+            disabled={!canScrollRight}
+            className="h-12 w-12 rounded-full"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </Button>
+        </div>
+
+        {/* Carousel Container */}
+        <div
+          ref={containerRef}
+          className="overflow-x-auto scrollbar-hide"
+          onScroll={checkScrollButtons}
+          onWheel={handleWheel}
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
+          <div className="flex gap-4 md:gap-8 px-4 pb-4">
             {products.map((product, index) => (
               <motion.div
                 key={product.id}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ 
+                transition={{
                   duration: 0.6,
                   delay: index * 0.1,
                   type: "spring",
-                  stiffness: 100 
+                  stiffness: 100,
                 }}
+                className="flex-shrink-0"
               >
                 <ProductCard product={product} />
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* Scroll Hint */}
@@ -180,7 +203,7 @@ export const ProductCarousel = () => {
           transition={{ delay: 1 }}
         >
           <p className="text-muted-foreground text-sm">
-            ← Drag to explore more products →
+            Use buttons or scroll to explore more products
           </p>
         </motion.div>
       </div>

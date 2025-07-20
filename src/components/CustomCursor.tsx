@@ -12,24 +12,28 @@ interface Sparkle {
 export const CustomCursor = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [sparkles, setSparkles] = useState<Sparkle[]>([]);
-  const [sparkleId, setSparkleId] = useState(0);
   const isMobile = useIsMobile();
 
   useEffect(() => {
+    let sparkleCounter = 0;
+
     const handleMouseMove = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
 
       // Create sparkle trail with consistent frequency
-      const newSparkle: Sparkle = {
-        id: sparkleId,
-        x: e.clientX,
-        y: e.clientY,
-        opacity: 1,
-        scale: Math.random() * 0.5 + 0.5,
-      };
-
-      setSparkles((prev) => [...prev.slice(-20), newSparkle]);
-      setSparkleId((prev) => prev + 1);
+      setSparkles((prev) => {
+        // Use performance.now() for higher precision + counter for uniqueness
+        const uniqueId =
+          Math.floor(performance.now() * 1000) + sparkleCounter++;
+        const newSparkle: Sparkle = {
+          id: uniqueId,
+          x: e.clientX,
+          y: e.clientY,
+          opacity: 1,
+          scale: Math.random() * 0.5 + 0.5,
+        };
+        return [...prev.slice(-19), newSparkle]; // Keep 19 + new one = 20 total
+      });
     };
 
     const handleMouseLeave = () => {
@@ -43,7 +47,7 @@ export const CustomCursor = () => {
       document.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, [sparkleId]);
+  }, []); // No dependencies needed since we use internal counter
 
   useEffect(() => {
     let fadeSparkles: NodeJS.Timeout;

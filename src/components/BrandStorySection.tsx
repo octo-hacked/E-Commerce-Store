@@ -124,9 +124,50 @@ const craftingProcess = [
   },
 ];
 
-const BrandValueCard = ({ value, index }: { value: any; index: number }) => {
+const BrandValueCard = ({
+  value,
+  index,
+  isMobile = false,
+}: {
+  value: any;
+  index: number;
+  isMobile?: boolean;
+}) => {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  if (isMobile) {
+    return (
+      <motion.div
+        ref={ref}
+        className="relative h-64 flex items-center justify-center overflow-hidden rounded-xl"
+        initial={{ opacity: 0, y: 30 }}
+        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+        transition={{ duration: 0.8, delay: index * 0.1 }}
+      >
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <img
+            src={value.image}
+            alt={value.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/70" />
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10 text-center text-white px-4">
+          <div className="mb-3 flex justify-center text-primary">
+            <div className="w-6 h-6">{value.icon}</div>
+          </div>
+
+          <h3 className="text-xl font-display font-bold mb-2">{value.title}</h3>
+
+          <p className="text-sm leading-relaxed">{value.description}</p>
+        </div>
+      </motion.div>
+    );
+  }
 
   return (
     <motion.div
@@ -199,50 +240,103 @@ const TimelineItem = ({
   return (
     <motion.div
       ref={ref}
-      className={`relative flex items-center gap-8 py-12 transition-all duration-1000 ${
+      className={`relative transition-all duration-1000 ${
         isActive ? "scale-105" : "scale-100"
       }`}
-      initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
-      animate={
-        isInView
-          ? { opacity: 1, x: 0 }
-          : { opacity: 0, x: index % 2 === 0 ? -100 : 100 }
-      }
+      initial={{ opacity: 0, y: 50 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
       transition={{ duration: 0.8, delay: index * 0.2 }}
     >
-      {/* Timeline connector */}
-      <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-px bg-primary/30">
-        <motion.div
-          className="w-4 h-4 bg-primary rounded-full absolute top-8 left-1/2 transform -translate-x-1/2"
-          animate={isActive ? { scale: [1, 1.5, 1] } : { scale: 1 }}
-          transition={{ duration: 2, repeat: isActive ? Infinity : 0 }}
-        />
+      {/* Mobile Layout */}
+      <div className="md:hidden flex gap-4 py-6">
+        {/* Timeline connector */}
+        <div className="flex flex-col items-center">
+          <motion.div
+            className="w-4 h-4 bg-primary rounded-full flex-shrink-0"
+            animate={isActive ? { scale: [1, 1.5, 1] } : { scale: 1 }}
+            transition={{ duration: 2, repeat: isActive ? Infinity : 0 }}
+          />
+          {index < timeline.length - 1 && (
+            <div className="w-px h-full bg-primary/30 mt-2" />
+          )}
+        </div>
+
+        {/* Content */}
+        <div className="flex-1">
+          <motion.div
+            className="bg-card border rounded-lg p-4 shadow-lg"
+            whileHover={{ y: -2 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <Badge variant="secondary" className="text-sm px-2 py-1">
+                {item.year}
+              </Badge>
+              <Badge variant="outline" className="text-xs">
+                {item.milestone}
+              </Badge>
+            </div>
+
+            <h3 className="text-lg font-bold mb-2">{item.title}</h3>
+            <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
+              {item.description}
+            </p>
+
+            <div className="flex items-center gap-2 text-xs text-primary">
+              <MapPin className="w-3 h-3" />
+              <span>{item.location}</span>
+            </div>
+          </motion.div>
+        </div>
       </div>
 
-      {/* Content */}
-      <div
-        className={`w-1/2 ${index % 2 === 0 ? "pr-12 text-right" : "pl-12 ml-auto"}`}
-      >
-        <motion.div
-          className="bg-card border rounded-lg p-6 shadow-lg"
-          whileHover={{ y: -5, boxShadow: "0 20px 50px rgba(0,0,0,0.2)" }}
-          transition={{ duration: 0.3 }}
+      {/* Desktop Layout - Left/Right Alternating */}
+      <div className="hidden md:flex items-center gap-8 py-12">
+        {/* Timeline connector */}
+        <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-px bg-primary/30">
+          <motion.div
+            className="w-4 h-4 bg-primary rounded-full absolute top-8 left-1/2 transform -translate-x-1/2"
+            animate={isActive ? { scale: [1, 1.5, 1] } : { scale: 1 }}
+            transition={{ duration: 2, repeat: isActive ? Infinity : 0 }}
+          />
+        </div>
+
+        {/* Content - Alternating Left/Right */}
+        <div
+          className={`w-1/2 ${index % 2 === 0 ? "pr-12 text-right" : "pl-12 ml-auto"}`}
         >
-          <div className="flex items-center gap-3 mb-3">
-            <Badge variant="secondary" className="text-lg px-3 py-1">
-              {item.year}
-            </Badge>
-            <Badge variant="outline">{item.milestone}</Badge>
-          </div>
+          <motion.div
+            className="bg-card border rounded-lg p-6 shadow-lg"
+            whileHover={{ y: -5, boxShadow: "0 20px 50px rgba(0,0,0,0.2)" }}
+            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
+            animate={
+              isInView
+                ? { opacity: 1, x: 0 }
+                : { opacity: 0, x: index % 2 === 0 ? -100 : 100 }
+            }
+            transition={{ duration: 0.8, delay: index * 0.2 }}
+          >
+            <div
+              className={`flex items-center gap-3 mb-3 ${index % 2 === 0 ? "justify-end" : "justify-start"}`}
+            >
+              <Badge variant="secondary" className="text-lg px-3 py-1">
+                {item.year}
+              </Badge>
+              <Badge variant="outline">{item.milestone}</Badge>
+            </div>
 
-          <h3 className="text-2xl font-bold mb-2">{item.title}</h3>
-          <p className="text-muted-foreground mb-3">{item.description}</p>
+            <h3 className="text-2xl font-bold mb-2">{item.title}</h3>
+            <p className="text-muted-foreground mb-3">{item.description}</p>
 
-          <div className="flex items-center gap-2 text-sm text-primary">
-            <MapPin className="w-4 h-4" />
-            <span>{item.location}</span>
-          </div>
-        </motion.div>
+            <div
+              className={`flex items-center gap-2 text-sm text-primary ${index % 2 === 0 ? "justify-end" : "justify-start"}`}
+            >
+              <MapPin className="w-4 h-4" />
+              <span>{item.location}</span>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </motion.div>
   );
@@ -269,7 +363,7 @@ const ProcessStep = ({
     >
       {/* Step circle */}
       <motion.div
-        className={`relative w-16 h-16 rounded-full border-2 flex items-center justify-center mb-4 transition-all duration-500 ${
+        className={`relative w-12 h-12 md:w-16 md:h-16 rounded-full border-2 flex items-center justify-center mb-3 md:mb-4 transition-all duration-500 ${
           isCompleted
             ? "bg-primary border-primary text-primary-foreground"
             : isActive
@@ -282,7 +376,7 @@ const ProcessStep = ({
           repeat: isActive && !isCompleted ? Infinity : 0,
         }}
       >
-        <span className="font-bold text-lg">{step.step}</span>
+        <span className="font-bold text-sm md:text-lg">{step.step}</span>
 
         {/* Animated border */}
         {isActive && !isCompleted && (
@@ -295,17 +389,21 @@ const ProcessStep = ({
       </motion.div>
 
       {/* Content */}
-      <div className="max-w-xs">
-        <h4 className="font-semibold text-lg mb-2">{step.title}</h4>
-        <p className="text-sm text-muted-foreground mb-3">{step.description}</p>
+      <div className="max-w-xs px-2">
+        <h4 className="font-semibold text-base md:text-lg mb-2">
+          {step.title}
+        </h4>
+        <p className="text-xs md:text-sm text-muted-foreground mb-2 md:mb-3 leading-relaxed">
+          {step.description}
+        </p>
         <Badge variant="outline" className="text-xs">
           {step.duration}
         </Badge>
       </div>
 
-      {/* Connector line */}
+      {/* Connector line - only show on desktop */}
       {index < craftingProcess.length - 1 && (
-        <div className="absolute top-8 left-full w-full h-px bg-gradient-to-r from-primary/50 to-transparent transform translate-x-8 hidden lg:block" />
+        <div className="absolute top-6 md:top-8 left-full w-full h-px bg-gradient-to-r from-primary/50 to-transparent transform translate-x-4 md:translate-x-8 hidden lg:block" />
       )}
     </motion.div>
   );
@@ -412,33 +510,70 @@ export const BrandStorySection = () => {
         </div>
       </div>
 
-      {/* Brand Values - Full Screen Parallax Panels */}
+      {/* Brand Values - Mobile: Compact Grid, Desktop: Full Screen Panels */}
       <div className="relative">
-        {brandValues.map((value, index) => (
-          <BrandValueCard key={index} value={value} index={index} />
-        ))}
+        {/* Mobile Layout - Compact Cards */}
+        <div className="md:hidden bg-muted/30 py-12">
+          <div className="container mx-auto px-4">
+            <motion.div
+              className="text-center mb-8"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <h2 className="text-3xl font-display font-bold mb-4">
+                Our Values
+              </h2>
+              <p className="text-muted-foreground">What drives us every day</p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 gap-6">
+              {brandValues.map((value, index) => (
+                <BrandValueCard
+                  key={`mobile-${index}`}
+                  value={value}
+                  index={index}
+                  isMobile={true}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop Layout - Full Screen Panels */}
+        <div className="hidden md:block">
+          {brandValues.map((value, index) => (
+            <BrandValueCard
+              key={`desktop-${index}`}
+              value={value}
+              index={index}
+              isMobile={false}
+            />
+          ))}
+        </div>
       </div>
 
       {/* Our Journey Timeline */}
       <div ref={timelineRef} className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
           <motion.div
-            className="text-center mb-16"
+            className="text-center mb-12 md:mb-16"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-5xl font-display font-bold mb-6">
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-4 md:mb-6">
               Our Journey
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto px-4">
               From humble beginnings to global recognition, every milestone has
               shaped who we are today.
             </p>
           </motion.div>
 
-          <div className="relative max-w-6xl mx-auto">
+          <div className="relative max-w-6xl mx-auto px-4 md:px-0">
             {timeline.map((item, index) => (
               <TimelineItem
                 key={index}
@@ -470,7 +605,7 @@ export const BrandStorySection = () => {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-4 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 max-w-6xl mx-auto px-4 md:px-0">
             {craftingProcess.map((step, index) => (
               <ProcessStep
                 key={index}

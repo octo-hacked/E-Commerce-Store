@@ -1,24 +1,24 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { Filter } from 'lucide-react';
-import { GridProductCard } from './GridProductCard';
-import { FilterPanel, FilterState, SortOption } from './FilterPanel';
-import { QuickViewModal } from './QuickViewModal';
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Filter } from "lucide-react";
+import { GridProductCard } from "./GridProductCard";
+import { FilterPanel, FilterState, SortOption } from "./FilterPanel";
+import { QuickViewModal } from "./QuickViewModal";
 
 // Import images
-import gridProduct1 from '@/assets/grid-product-1.jpg';
-import gridProduct1Alt from '@/assets/grid-product-1-alt.jpg';
-import gridProduct2 from '@/assets/grid-product-2.jpg';
-import gridProduct2Alt from '@/assets/grid-product-2-alt.jpg';
-import gridProduct3 from '@/assets/grid-product-3.jpg';
-import gridProduct3Alt from '@/assets/grid-product-3-alt.jpg';
-import gridProduct4 from '@/assets/grid-product-4.jpg';
-import gridProduct4Alt from '@/assets/grid-product-4-alt.jpg';
-import gridProduct5 from '@/assets/grid-product-5.jpg';
-import gridProduct5Alt from '@/assets/grid-product-5-alt.jpg';
-import gridProduct6 from '@/assets/grid-product-6.jpg';
-import gridProduct6Alt from '@/assets/grid-product-6-alt.jpg';
+import gridProduct1 from "@/assets/grid-product-1.jpg";
+import gridProduct1Alt from "@/assets/grid-product-1-alt.jpg";
+import gridProduct2 from "@/assets/grid-product-2.jpg";
+import gridProduct2Alt from "@/assets/grid-product-2-alt.jpg";
+import gridProduct3 from "@/assets/grid-product-3.jpg";
+import gridProduct3Alt from "@/assets/grid-product-3-alt.jpg";
+import gridProduct4 from "@/assets/grid-product-4.jpg";
+import gridProduct4Alt from "@/assets/grid-product-4-alt.jpg";
+import gridProduct5 from "@/assets/grid-product-5.jpg";
+import gridProduct5Alt from "@/assets/grid-product-5-alt.jpg";
+import gridProduct6 from "@/assets/grid-product-6.jpg";
+import gridProduct6Alt from "@/assets/grid-product-6-alt.jpg";
 
 interface Product {
   id: number;
@@ -44,11 +44,12 @@ const allProducts: Product[] = [
     image: gridProduct1,
     altImage: gridProduct1Alt,
     category: "Footwear",
-    description: "Handcrafted leather oxford shoes with premium finishing and exceptional comfort for the modern gentleman.",
+    description:
+      "Handcrafted leather oxford shoes with premium finishing and exceptional comfort for the modern gentleman.",
     badge: "Sale",
     popularity: 95,
     inStock: true,
-    createdAt: new Date('2024-01-15')
+    createdAt: new Date("2024-01-15"),
   },
   {
     id: 2,
@@ -57,11 +58,12 @@ const allProducts: Product[] = [
     image: gridProduct2,
     altImage: gridProduct2Alt,
     category: "Jewelry",
-    description: "Elegant 18k gold earrings featuring brilliant-cut diamonds that sparkle with every movement.",
+    description:
+      "Elegant 18k gold earrings featuring brilliant-cut diamonds that sparkle with every movement.",
     badge: "Bestseller",
     popularity: 88,
     inStock: true,
-    createdAt: new Date('2024-02-01')
+    createdAt: new Date("2024-02-01"),
   },
   {
     id: 3,
@@ -71,10 +73,11 @@ const allProducts: Product[] = [
     image: gridProduct3,
     altImage: gridProduct3Alt,
     category: "Accessories",
-    description: "Premium leather bifold wallet with RFID protection and multiple card slots for the discerning professional.",
+    description:
+      "Premium leather bifold wallet with RFID protection and multiple card slots for the discerning professional.",
     popularity: 76,
     inStock: true,
-    createdAt: new Date('2024-01-28')
+    createdAt: new Date("2024-01-28"),
   },
   {
     id: 4,
@@ -83,24 +86,26 @@ const allProducts: Product[] = [
     image: gridProduct4,
     altImage: gridProduct4Alt,
     category: "Clothing",
-    description: "Sophisticated black evening dress crafted from premium silk with an elegant silhouette perfect for special occasions.",
+    description:
+      "Sophisticated black evening dress crafted from premium silk with an elegant silhouette perfect for special occasions.",
     badge: "New",
     popularity: 82,
     inStock: true,
-    createdAt: new Date('2024-02-10')
+    createdAt: new Date("2024-02-10"),
   },
   {
     id: 5,
     name: "Silk Designer Tie",
     price: 89.99,
-    originalPrice: 120.00,
+    originalPrice: 120.0,
     image: gridProduct5,
     altImage: gridProduct5Alt,
     category: "Accessories",
-    description: "Pure silk tie with intricate pattern design, perfect for formal occasions and business meetings.",
+    description:
+      "Pure silk tie with intricate pattern design, perfect for formal occasions and business meetings.",
     popularity: 71,
     inStock: true,
-    createdAt: new Date('2024-01-22')
+    createdAt: new Date("2024-01-22"),
   },
   {
     id: 6,
@@ -109,16 +114,18 @@ const allProducts: Product[] = [
     image: gridProduct6,
     altImage: gridProduct6Alt,
     category: "Jewelry",
-    description: "Exquisite 18k gold bracelet adorned with premium diamonds, a timeless piece of luxury jewelry.",
+    description:
+      "Exquisite 18k gold bracelet adorned with premium diamonds, a timeless piece of luxury jewelry.",
     badge: "Limited",
     popularity: 93,
     inStock: false,
-    createdAt: new Date('2024-02-05')
-  }
+    createdAt: new Date("2024-02-05"),
+  },
 ];
 
 export const ProductGrid = () => {
-  const [filteredProducts, setFilteredProducts] = useState<Product[]>(allProducts);
+  const [filteredProducts, setFilteredProducts] =
+    useState<Product[]>(allProducts);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isQuickViewOpen, setIsQuickViewOpen] = useState(false);
@@ -126,8 +133,8 @@ export const ProductGrid = () => {
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const handleFilterChange = (filters: FilterState) => {
@@ -135,20 +142,21 @@ export const ProductGrid = () => {
 
     // Filter by categories
     if (filters.categories.length > 0) {
-      filtered = filtered.filter(product => 
-        filters.categories.includes(product.category)
+      filtered = filtered.filter((product) =>
+        filters.categories.includes(product.category),
       );
     }
 
     // Filter by price range
-    filtered = filtered.filter(product => 
-      product.price >= filters.priceRange[0] && 
-      product.price <= filters.priceRange[1]
+    filtered = filtered.filter(
+      (product) =>
+        product.price >= filters.priceRange[0] &&
+        product.price <= filters.priceRange[1],
     );
 
     // Filter by stock
     if (filters.inStock) {
-      filtered = filtered.filter(product => product.inStock);
+      filtered = filtered.filter((product) => product.inStock);
     }
 
     setFilteredProducts(filtered);
@@ -157,13 +165,13 @@ export const ProductGrid = () => {
   const handleSortChange = (sort: SortOption) => {
     const sorted = [...filteredProducts].sort((a, b) => {
       switch (sort) {
-        case 'newest':
+        case "newest":
           return b.createdAt.getTime() - a.createdAt.getTime();
-        case 'price-low':
+        case "price-low":
           return a.price - b.price;
-        case 'price-high':
+        case "price-high":
           return b.price - a.price;
-        case 'popular':
+        case "popular":
           return b.popularity - a.popularity;
         default:
           return 0;
@@ -203,10 +211,10 @@ export const ProductGrid = () => {
 
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="flex items-center justify-between mb-16">
-          <div>
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-12 md:mb-16 gap-6 md:gap-0">
+          <div className="text-center md:text-left">
             <motion.h2
-              className="text-5xl md:text-6xl font-display font-bold text-gradient-primary mb-4"
+              className="text-3xl md:text-5xl lg:text-6xl font-display font-bold text-gradient-primary mb-2 md:mb-4"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -215,7 +223,7 @@ export const ProductGrid = () => {
               Full Collection
             </motion.h2>
             <motion.p
-              className="text-xl text-muted-foreground"
+              className="text-base md:text-xl text-muted-foreground"
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -231,6 +239,7 @@ export const ProductGrid = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.3 }}
+            className="flex justify-center md:justify-end"
           >
             <Button
               onClick={() => setIsFilterOpen(true)}
@@ -243,8 +252,8 @@ export const ProductGrid = () => {
           </motion.div>
         </div>
 
-        {/* Product Grid - Masonry Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {/* Product Grid - Mobile: 2 columns, Desktop: 3-4 columns */}
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-6">
           {filteredProducts.map((product, index) => (
             <GridProductCard
               key={product.id}
@@ -254,6 +263,66 @@ export const ProductGrid = () => {
             />
           ))}
         </div>
+
+        {/* CTA Section */}
+        <motion.div
+          className="mt-16 md:mt-20 text-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        >
+          <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 rounded-3xl p-8 md:p-12 border border-primary/20">
+            <motion.h3
+              className="text-2xl md:text-4xl font-bold text-foreground mb-3 md:mb-4"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              Discover More Luxury
+            </motion.h3>
+            <motion.p
+              className="text-sm md:text-lg text-muted-foreground mb-6 md:mb-8 max-w-2xl mx-auto"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+            >
+              Experience our complete collection with exclusive pieces, limited
+              editions, and personalized recommendations just for you.
+            </motion.p>
+            <motion.div
+              className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+            >
+              <Button
+                size="lg"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 text-base md:text-lg font-semibold"
+                onClick={() => {
+                  // Navigate to full collection page
+                  window.location.href = "/collection";
+                }}
+              >
+                View Full Collection
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                className="px-8 py-3 text-base md:text-lg"
+                onClick={() => {
+                  // Navigate to personalized recommendations
+                  window.location.href = "/recommendations";
+                }}
+              >
+                Get Personalized Picks
+              </Button>
+            </motion.div>
+          </div>
+        </motion.div>
 
         {/* Empty State */}
         {filteredProducts.length === 0 && (

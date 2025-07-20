@@ -28,7 +28,10 @@ export const HeroSection = () => {
   }, []);
 
   return (
-    <section className="relative h-screen overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <section
+      className="relative h-screen md:h-screen overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"
+      style={{ height: "calc(100vh - env(safe-area-inset-bottom))" }}
+    >
       {/* Background with enhanced parallax */}
       <div
         className="absolute inset-0 parallax-bg"
@@ -40,14 +43,14 @@ export const HeroSection = () => {
         <img
           src={heroImage}
           alt="Luxury Fashion"
-          className="w-full h-full object-cover opacity-50"
+          className="w-full h-full object-cover opacity-60 md:opacity-50"
           loading="eager"
           onError={(e) => {
             e.currentTarget.style.display = "none";
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/50 via-transparent to-slate-800/50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/40 md:from-slate-900/50 via-transparent to-slate-800/40 md:to-slate-800/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 md:from-slate-900/30 via-transparent to-transparent" />
       </div>
 
       {/* Floating products */}
@@ -55,74 +58,84 @@ export const HeroSection = () => {
 
       {/* Premium decorative elements */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-10 animate-pulse">
-          <Crown className="text-amber-400 w-8 h-8 opacity-30" />
+        <div className="absolute top-1/4 left-4 md:left-10 animate-pulse">
+          <Crown className="text-amber-400 w-6 md:w-8 h-6 md:h-8 opacity-40 md:opacity-30" />
         </div>
-        <div className="absolute top-1/3 right-16 animate-pulse delay-1000">
-          <Sparkles className="text-amber-300 w-6 h-6 opacity-40" />
+        <div className="absolute top-1/3 right-4 md:right-16 animate-pulse delay-1000">
+          <Sparkles className="text-amber-300 w-5 md:w-6 h-5 md:h-6 opacity-50 md:opacity-40" />
         </div>
-        <div className="absolute bottom-1/3 left-20 animate-pulse delay-2000">
-          <Award className="text-amber-500 w-7 h-7 opacity-25" />
+        <div className="absolute bottom-1/3 left-4 md:left-20 animate-pulse delay-2000">
+          <Award className="text-amber-500 w-6 md:w-7 h-6 md:h-7 opacity-35 md:opacity-25" />
+        </div>
+        {/* Additional mobile decorative elements */}
+        <div className="absolute top-1/2 right-8 animate-pulse delay-500 md:hidden">
+          <Star className="text-amber-400 w-4 h-4 opacity-30" />
+        </div>
+        <div className="absolute bottom-1/4 right-6 animate-pulse delay-1500 md:hidden">
+          <Sparkles className="text-amber-300 w-3 h-3 opacity-40" />
         </div>
       </div>
 
       {/* Main content - perfectly centered */}
-      <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4 md:-mt-10">
-        <div className="max-w-6xl mx-auto">
+      <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4 py-16 md:py-0">
+        <div className="max-w-6xl mx-auto space-y-6 md:space-y-8">
           {/* Premium badge */}
           <div
-            className="mb-8 parallax-front"
+            className="parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.25}px)`,
               willChange: "transform",
-              opacity: 0,
-              animation: "fade-in 1s ease-out 0.5s forwards",
             }}
           >
             <Badge
               variant="outline"
               className="bg-black/20 backdrop-blur-sm border-amber-400/50 text-amber-400 px-6 py-2 text-sm font-medium uppercase tracking-wider"
             >
-              <Star className="w-3 h-3 mr-2" />
+              <Crown className="w-3 h-3 mr-2" />
               Luxury Collection 2024
             </Badge>
           </div>
 
-          {/* Main headlines */}
+          {/* Main headline - Luxury Redefined */}
           <div
-            className="mb-8 parallax-front"
+            className="parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.2}px)`,
               willChange: "transform",
             }}
           >
-            <AnimatedHeadline
-              text="ELEVATE YOUR STYLE"
-              className="text-5xl md:text-7xl lg:text-8xl xl:text-9xl text-gradient-primary mb-6 font-bold tracking-tight"
-            />
-            <AnimatedHeadline
-              text="Luxury Redefined"
-              className="text-2xl md:text-4xl lg:text-5xl text-white/90 font-light tracking-wide"
-            />
+            <div className="md:hidden">
+              <AnimatedHeadline
+                text="Luxury"
+                className="text-5xl text-white font-light tracking-wide leading-tight"
+              />
+              <AnimatedHeadline
+                text="Redefined"
+                className="text-5xl text-white font-light tracking-wide leading-tight"
+              />
+            </div>
+            <div className="hidden md:block">
+              <AnimatedHeadline
+                text="Luxury Redefined"
+                className="text-6xl md:text-7xl lg:text-8xl text-white font-light tracking-wide"
+              />
+            </div>
           </div>
 
           {/* Premium description */}
           <div
-            className="mb-12 parallax-front"
+            className="parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.1}px)`,
-              animationDelay: "2s",
-              opacity: 0,
-              animation: "fade-in 1s ease-out 2s forwards",
             }}
           >
-            <p className="text-lg md:text-xl lg:text-2xl text-white/80 mb-6 max-w-3xl mx-auto font-light leading-relaxed">
+            <p className="text-base md:text-lg text-white/80 mb-6 max-w-4xl mx-auto font-light leading-relaxed">
               Discover our exclusive collection of premium fashion and
-              accessories crafted for the discerning individual
+              accessories crafted for the discerning individual.
             </p>
 
             {/* Trust indicators */}
-            <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-white/60">
+            <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 text-sm text-white/70">
               <div className="flex items-center gap-2">
                 <Star className="w-4 h-4 text-amber-400" />
                 <span>Curated Excellence</span>
@@ -143,14 +156,11 @@ export const HeroSection = () => {
             className="flex flex-col sm:flex-row gap-4 justify-center items-center parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.15}px)`,
-              animationDelay: "2.5s",
-              opacity: 0,
-              animation: "fade-in 1s ease-out 2.5s forwards",
             }}
           >
             <Button
               size="lg"
-              className="hero-button bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-black text-lg px-12 py-6 font-semibold tracking-wider uppercase border-0 shadow-2xl hover:shadow-amber-500/25 transition-all duration-300"
+              className="hero-button bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-black text-sm md:text-lg px-8 md:px-12 py-4 md:py-6 font-semibold tracking-wider uppercase border-0 shadow-2xl hover:shadow-amber-500/25 transition-all duration-300"
             >
               <Sparkles className="w-5 h-5 mr-2" />
               Shop Collection
@@ -159,7 +169,7 @@ export const HeroSection = () => {
             <Button
               variant="outline"
               size="lg"
-              className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20 hover:border-white/50 text-lg px-12 py-6 font-medium tracking-wider uppercase transition-all duration-300"
+              className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20 hover:border-white/50 text-sm md:text-lg px-8 md:px-12 py-4 md:py-6 font-medium tracking-wider uppercase transition-all duration-300"
             >
               View Catalog
             </Button>
@@ -167,35 +177,32 @@ export const HeroSection = () => {
 
           {/* Premium stats */}
           <div
-            className="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto parallax-front"
+            className="grid grid-cols-3 gap-4 md:gap-8 max-w-3xl mx-auto parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.05}px)`,
-              animationDelay: "3s",
-              opacity: 0,
-              animation: "fade-in 1s ease-out 3s forwards",
             }}
           >
             <div className="text-center">
-              <div className="text-2xl md:text-3xl font-bold text-white mb-1">
+              <div className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-1">
                 50K+
               </div>
-              <div className="text-sm text-white/60 uppercase tracking-wider">
-                Happy Clients
+              <div className="text-xs md:text-sm text-white/60 uppercase tracking-wider">
+                Clients
               </div>
             </div>
             <div className="text-center">
-              <div className="text-2xl md:text-3xl font-bold text-white mb-1">
+              <div className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-1">
                 500+
               </div>
-              <div className="text-sm text-white/60 uppercase tracking-wider">
-                Premium Items
+              <div className="text-xs md:text-sm text-white/60 uppercase tracking-wider">
+                Items
               </div>
             </div>
             <div className="text-center">
-              <div className="text-2xl md:text-3xl font-bold text-white mb-1">
+              <div className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-1">
                 15+
               </div>
-              <div className="text-sm text-white/60 uppercase tracking-wider">
+              <div className="text-xs md:text-sm text-white/60 uppercase tracking-wider">
                 Years Legacy
               </div>
             </div>
@@ -204,7 +211,7 @@ export const HeroSection = () => {
       </div>
 
       {/* Scroll indicator - positioned at absolute bottom */}
-      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-20">
+      <div className="absolute bottom-16 md:bottom-4 left-1/2 transform -translate-x-1/2 z-20">
         <ScrollIndicator />
       </div>
     </section>
