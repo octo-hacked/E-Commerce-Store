@@ -34,6 +34,7 @@ export const HeroSection = () => {
         className="absolute inset-0 parallax-bg"
         style={{
           transform: `translateY(${scrollY * 0.5}px)`,
+          willChange: "transform",
         }}
       >
         <div className="absolute inset-0 bg-gradient-to-br from-black/60 via-black/40 to-transparent" />
