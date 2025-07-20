@@ -130,17 +130,19 @@ export const GridProductCard = ({
       </div>
 
       {/* Product Info */}
-      <div className="p-4 space-y-2">
+      <div className="p-3 md:p-4 space-y-1 md:space-y-2">
         <div className="text-xs text-muted-foreground uppercase tracking-wider">
           {product.category}
         </div>
-        <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2">
+        <h3 className="text-sm md:text-base font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-tight">
           {product.name}
         </h3>
-        <div className="flex items-center gap-2">
-          <span className="font-bold text-primary">${product.price}</span>
+        <div className="flex items-center gap-1 md:gap-2">
+          <span className="text-sm md:text-base font-bold text-primary">
+            ${product.price}
+          </span>
           {product.originalPrice && (
-            <span className="text-sm text-muted-foreground line-through">
+            <span className="text-xs md:text-sm text-muted-foreground line-through">
               ${product.originalPrice}
             </span>
           )}
