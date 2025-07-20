@@ -1,7 +1,38 @@
 /* Mobile-First Responsive Enhancements */
 
-/* Touch-friendly interactions */
+/* Global mobile-first spacing optimizations */
 @media (max-width: 768px) {
+  /* Reduce excessive padding/margins for mobile */
+  .container, .max-w-7xl, .max-w-6xl, .max-w-5xl {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  /* Optimize section spacing for mobile */
+  section {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  /* Reduce space between elements */
+  .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1rem !important;
+  }
+
+  .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.75rem !important;
+  }
+
+  /* Optimize typography spacing */
+  h1, h2, h3 {
+    margin-bottom: 0.5rem !important;
+  }
+
+  p {
+    margin-bottom: 0.75rem !important;
+  }
+
+/* Touch-friendly interactions */
     /* Improve touch targets */
   button,
   a,
