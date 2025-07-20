@@ -70,11 +70,11 @@ export const HeroSection = () => {
       </div>
 
       {/* Main content - perfectly centered */}
-      <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4 md:-mt-10 pb-24 md:pb-0 pt-4 md:pt-0">
-        <div className="max-w-6xl mx-auto">
+      <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4 py-16 md:py-0">
+        <div className="max-w-6xl mx-auto space-y-6 md:space-y-8">
           {/* Premium badge */}
           <div
-            className="mb-8 parallax-front"
+            className="parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.25}px)`,
               willChange: "transform",
@@ -91,7 +91,7 @@ export const HeroSection = () => {
 
           {/* Main headlines */}
           <div
-            className="mb-8 parallax-front"
+            className="parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.2}px)`,
               willChange: "transform",
@@ -99,7 +99,7 @@ export const HeroSection = () => {
           >
             <AnimatedHeadline
               text="ELEVATE YOUR STYLE"
-              className="text-3xl md:text-7xl lg:text-8xl xl:text-9xl text-gradient-primary mb-4 md:mb-6 font-bold tracking-tight"
+              className="text-4xl md:text-7xl lg:text-8xl xl:text-9xl text-gradient-primary mb-2 md:mb-4 font-bold tracking-tight"
             />
             <div className="md:hidden">
               <AnimatedHeadline
@@ -121,12 +121,12 @@ export const HeroSection = () => {
 
           {/* Premium description */}
           <div
-            className="mb-6 md:mb-12 parallax-front"
+            className="parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.1}px)`,
             }}
           >
-            <p className="text-sm md:text-lg lg:text-xl text-white/80 mb-4 md:mb-6 max-w-3xl mx-auto font-light leading-relaxed">
+            <p className="text-base md:text-lg lg:text-xl text-white/80 mb-4 md:mb-6 max-w-3xl mx-auto font-light leading-relaxed">
               Discover our exclusive collection of premium fashion and
               accessories crafted for the discerning individual
             </p>
@@ -174,7 +174,7 @@ export const HeroSection = () => {
 
           {/* Premium stats */}
           <div
-            className="mt-8 md:mt-16 grid grid-cols-3 gap-4 md:gap-8 max-w-2xl mx-auto parallax-front"
+            className="grid grid-cols-3 gap-4 md:gap-8 max-w-2xl mx-auto parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.05}px)`,
             }}
