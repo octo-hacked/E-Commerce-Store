@@ -175,15 +175,15 @@ export const HeroSection = () => {
             </Button>
           </div>
 
-          {/* Premium stats - simplified on mobile */}
+          {/* Premium stats */}
           <div
-            className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 max-w-2xl mx-auto parallax-front"
+            className="grid grid-cols-3 gap-4 md:gap-8 max-w-3xl mx-auto parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.05}px)`,
             }}
           >
             <div className="text-center">
-              <div className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-1">
+              <div className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-1">
                 50K+
               </div>
               <div className="text-xs md:text-sm text-white/60 uppercase tracking-wider">
@@ -191,15 +191,15 @@ export const HeroSection = () => {
               </div>
             </div>
             <div className="text-center">
-              <div className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-1">
+              <div className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-1">
                 500+
               </div>
               <div className="text-xs md:text-sm text-white/60 uppercase tracking-wider">
                 Items
               </div>
             </div>
-            <div className="text-center hidden md:block">
-              <div className="text-lg md:text-2xl lg:text-3xl font-bold text-white mb-1">
+            <div className="text-center">
+              <div className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-1">
                 15+
               </div>
               <div className="text-xs md:text-sm text-white/60 uppercase tracking-wider">
