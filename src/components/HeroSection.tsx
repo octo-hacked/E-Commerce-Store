@@ -31,22 +31,23 @@ export const HeroSection = () => {
     <section className="relative h-screen overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 min-h-[100vh]">
       {/* Background with enhanced parallax */}
       <div
-        className="absolute inset-0 parallax-bg bg-gradient-to-br from-gray-900 via-gray-800 to-black"
+        className="absolute inset-0 parallax-bg"
         style={{
-          transform: `translateY(${scrollY * 0.5}px)`,
+          transform: `translateY(${scrollY * 0.3}px)`,
           willChange: "transform",
         }}
       >
         <img
           src={heroImage}
           alt="Luxury Fashion"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover opacity-50"
+          loading="eager"
           onError={(e) => {
             e.currentTarget.style.display = "none";
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-black/40 via-black/20 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/50 via-transparent to-slate-800/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent" />
       </div>
 
       {/* Floating products */}
