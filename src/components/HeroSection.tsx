@@ -96,7 +96,7 @@ export const HeroSection = () => {
             </Badge>
           </div>
 
-          {/* Main headlines */}
+          {/* Main headline - Luxury Redefined */}
           <div
             className="parallax-front"
             style={{
@@ -104,24 +104,20 @@ export const HeroSection = () => {
               willChange: "transform",
             }}
           >
-            <AnimatedHeadline
-              text="ELEVATE YOUR STYLE"
-              className="text-4xl md:text-7xl lg:text-8xl xl:text-9xl text-gradient-primary mb-1 md:mb-2 font-bold tracking-tight"
-            />
             <div className="md:hidden">
               <AnimatedHeadline
                 text="Luxury"
-                className="text-2xl text-white/90 font-light tracking-wide"
+                className="text-5xl text-white font-light tracking-wide leading-tight"
               />
               <AnimatedHeadline
                 text="Redefined"
-                className="text-2xl text-white/90 font-light tracking-wide"
+                className="text-5xl text-white font-light tracking-wide leading-tight"
               />
             </div>
             <div className="hidden md:block">
               <AnimatedHeadline
                 text="Luxury Redefined"
-                className="text-4xl md:text-5xl lg:text-6xl text-white/90 font-light tracking-wide"
+                className="text-6xl md:text-7xl lg:text-8xl text-white font-light tracking-wide"
               />
             </div>
           </div>
