@@ -199,50 +199,96 @@ const TimelineItem = ({
   return (
     <motion.div
       ref={ref}
-      className={`relative flex items-center gap-8 py-12 transition-all duration-1000 ${
+      className={`relative transition-all duration-1000 ${
         isActive ? "scale-105" : "scale-100"
       }`}
-      initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
-      animate={
-        isInView
-          ? { opacity: 1, x: 0 }
-          : { opacity: 0, x: index % 2 === 0 ? -100 : 100 }
-      }
+      initial={{ opacity: 0, y: 50 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
       transition={{ duration: 0.8, delay: index * 0.2 }}
     >
-      {/* Timeline connector */}
-      <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-px bg-primary/30">
-        <motion.div
-          className="w-4 h-4 bg-primary rounded-full absolute top-8 left-1/2 transform -translate-x-1/2"
-          animate={isActive ? { scale: [1, 1.5, 1] } : { scale: 1 }}
-          transition={{ duration: 2, repeat: isActive ? Infinity : 0 }}
-        />
+      {/* Mobile Layout */}
+      <div className="md:hidden flex gap-4 py-6">
+        {/* Timeline connector */}
+        <div className="flex flex-col items-center">
+          <motion.div
+            className="w-4 h-4 bg-primary rounded-full flex-shrink-0"
+            animate={isActive ? { scale: [1, 1.5, 1] } : { scale: 1 }}
+            transition={{ duration: 2, repeat: isActive ? Infinity : 0 }}
+          />
+          {index < timeline.length - 1 && (
+            <div className="w-px h-full bg-primary/30 mt-2" />
+          )}
+        </div>
+
+        {/* Content */}
+        <div className="flex-1">
+          <motion.div
+            className="bg-card border rounded-lg p-4 shadow-lg"
+            whileHover={{ y: -2 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <Badge variant="secondary" className="text-sm px-2 py-1">
+                {item.year}
+              </Badge>
+              <Badge variant="outline" className="text-xs">
+                {item.milestone}
+              </Badge>
+            </div>
+
+            <h3 className="text-lg font-bold mb-2">{item.title}</h3>
+            <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
+              {item.description}
+            </p>
+
+            <div className="flex items-center gap-2 text-xs text-primary">
+              <MapPin className="w-3 h-3" />
+              <span>{item.location}</span>
+            </div>
+          </motion.div>
+        </div>
       </div>
 
-      {/* Content */}
-      <div
-        className={`w-1/2 ${index % 2 === 0 ? "pr-12 text-right" : "pl-12 ml-auto"}`}
-      >
-        <motion.div
-          className="bg-card border rounded-lg p-6 shadow-lg"
-          whileHover={{ y: -5, boxShadow: "0 20px 50px rgba(0,0,0,0.2)" }}
-          transition={{ duration: 0.3 }}
+      {/* Desktop Layout */}
+      <div className="hidden md:flex items-center gap-8 py-12">
+        {/* Timeline connector */}
+        <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-px bg-primary/30">
+          <motion.div
+            className="w-4 h-4 bg-primary rounded-full absolute top-8 left-1/2 transform -translate-x-1/2"
+            animate={isActive ? { scale: [1, 1.5, 1] } : { scale: 1 }}
+            transition={{ duration: 2, repeat: isActive ? Infinity : 0 }}
+          />
+        </div>
+
+        {/* Content */}
+        <div
+          className={`w-1/2 ${index % 2 === 0 ? "pr-12 text-right" : "pl-12 ml-auto"}`}
         >
-          <div className="flex items-center gap-3 mb-3">
-            <Badge variant="secondary" className="text-lg px-3 py-1">
-              {item.year}
-            </Badge>
-            <Badge variant="outline">{item.milestone}</Badge>
-          </div>
+          <motion.div
+            className="bg-card border rounded-lg p-6 shadow-lg"
+            whileHover={{ y: -5, boxShadow: "0 20px 50px rgba(0,0,0,0.2)" }}
+            transition={{ duration: 0.3 }}
+          >
+            <div
+              className={`flex items-center gap-3 mb-3 ${index % 2 === 0 ? "justify-end" : "justify-start"}`}
+            >
+              <Badge variant="secondary" className="text-lg px-3 py-1">
+                {item.year}
+              </Badge>
+              <Badge variant="outline">{item.milestone}</Badge>
+            </div>
 
-          <h3 className="text-2xl font-bold mb-2">{item.title}</h3>
-          <p className="text-muted-foreground mb-3">{item.description}</p>
+            <h3 className="text-2xl font-bold mb-2">{item.title}</h3>
+            <p className="text-muted-foreground mb-3">{item.description}</p>
 
-          <div className="flex items-center gap-2 text-sm text-primary">
-            <MapPin className="w-4 h-4" />
-            <span>{item.location}</span>
-          </div>
-        </motion.div>
+            <div
+              className={`flex items-center gap-2 text-sm text-primary ${index % 2 === 0 ? "justify-end" : "justify-start"}`}
+            >
+              <MapPin className="w-4 h-4" />
+              <span>{item.location}</span>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </motion.div>
   );
