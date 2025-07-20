@@ -141,12 +141,38 @@
     @apply border-border;
   }
 
-        body {
+            body {
     @apply bg-background text-foreground font-['Inter'];
     overflow-x: hidden;
     overflow-y: auto;
     touch-action: pan-y;
     -webkit-overflow-scrolling: touch;
+  }
+
+  /* Ultra smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+  }
+
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+
+  @supports (scroll-behavior: smooth) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Enhanced smooth scrolling for webkit browsers */
+  @media screen and (-webkit-min-device-pixel-ratio: 0) {
+    html, body {
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+    }
   }
 
   /* Locomotive Scroll compatibility */
