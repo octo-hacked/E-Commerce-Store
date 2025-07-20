@@ -165,7 +165,7 @@ export const TouchGestureHandler = ({
     // Only enable drag if there are swipe handlers
   const hasSwipeHandlers = onSwipeLeft || onSwipeRight || onSwipeUp || onSwipeDown;
 
-  return (
+    return (
     <motion.div
       ref={constraintsRef}
       className={`relative overflow-hidden ${className}`}
@@ -173,6 +173,8 @@ export const TouchGestureHandler = ({
       drag={hasSwipeHandlers}
       dragConstraints={hasSwipeHandlers ? { left: 0, right: 0, top: 0, bottom: 0 } : undefined}
       dragElastic={hasSwipeHandlers ? 0.2 : undefined}
+      dragDirectionLock={true}
+      dragMomentum={false}
       onDragEnd={hasSwipeHandlers ? handleDragEnd : undefined}
       onClick={handleTap}
       whileTap={{ scale: enableBounce ? 0.98 : 1 }}
