@@ -169,8 +169,15 @@
 
   /* Force hide navbar on mobile */
   @media (max-width: 767px) {
-    [data-navbar] {
+    nav[data-navbar],
+    [data-navbar],
+    .navbar-mobile-hide {
       display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      height: 0 !important;
+      overflow: hidden !important;
     }
   }
 }
