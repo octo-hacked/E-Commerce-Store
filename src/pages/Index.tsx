@@ -2,6 +2,7 @@ import { useState } from "react";
 import { HeroSection } from "@/components/HeroSection";
 import { CustomCursor } from "@/components/CustomCursor";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { useMobileScroll } from "@/hooks/useMobileScroll";
 
 import { ProductCarousel } from "@/components/ProductCarousel";
 import { ProductGrid } from "@/components/ProductGrid";
@@ -15,6 +16,9 @@ import { UltraNavbar } from "@/components/UltraNavbar";
 const Index = () => {
   const [cartItemCount, setCartItemCount] = useState(3); // Mock cart count
   const [isCartOpen, setIsCartOpen] = useState(false);
+
+  // Ensure proper mobile scrolling
+  useMobileScroll();
 
   const handleRefresh = async () => {
     // Simulate refresh action
