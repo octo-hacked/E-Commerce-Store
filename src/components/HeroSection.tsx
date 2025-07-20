@@ -43,14 +43,14 @@ export const HeroSection = () => {
         <img
           src={heroImage}
           alt="Luxury Fashion"
-          className="w-full h-full object-cover opacity-50"
+          className="w-full h-full object-cover opacity-60 md:opacity-50"
           loading="eager"
           onError={(e) => {
             e.currentTarget.style.display = "none";
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/50 via-transparent to-slate-800/50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/40 md:from-slate-900/50 via-transparent to-slate-800/40 md:to-slate-800/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 md:from-slate-900/30 via-transparent to-transparent" />
       </div>
 
       {/* Floating products */}
@@ -58,14 +58,21 @@ export const HeroSection = () => {
 
       {/* Premium decorative elements */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-10 animate-pulse">
-          <Crown className="text-amber-400 w-8 h-8 opacity-30" />
+        <div className="absolute top-1/4 left-4 md:left-10 animate-pulse">
+          <Crown className="text-amber-400 w-6 md:w-8 h-6 md:h-8 opacity-40 md:opacity-30" />
         </div>
-        <div className="absolute top-1/3 right-16 animate-pulse delay-1000">
-          <Sparkles className="text-amber-300 w-6 h-6 opacity-40" />
+        <div className="absolute top-1/3 right-4 md:right-16 animate-pulse delay-1000">
+          <Sparkles className="text-amber-300 w-5 md:w-6 h-5 md:h-6 opacity-50 md:opacity-40" />
         </div>
-        <div className="absolute bottom-1/3 left-20 animate-pulse delay-2000">
-          <Award className="text-amber-500 w-7 h-7 opacity-25" />
+        <div className="absolute bottom-1/3 left-4 md:left-20 animate-pulse delay-2000">
+          <Award className="text-amber-500 w-6 md:w-7 h-6 md:h-7 opacity-35 md:opacity-25" />
+        </div>
+        {/* Additional mobile decorative elements */}
+        <div className="absolute top-1/2 right-8 animate-pulse delay-500 md:hidden">
+          <Star className="text-amber-400 w-4 h-4 opacity-30" />
+        </div>
+        <div className="absolute bottom-1/4 right-6 animate-pulse delay-1500 md:hidden">
+          <Sparkles className="text-amber-300 w-3 h-3 opacity-40" />
         </div>
       </div>
 
