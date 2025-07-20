@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useOptimizedScroll } from "@/hooks/useOptimizedScroll";
+import { useIsMobile } from "@/hooks/use-mobile";
 import {
   Search,
   ShoppingCart,
