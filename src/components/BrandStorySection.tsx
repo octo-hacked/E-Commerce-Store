@@ -472,11 +472,29 @@ export const BrandStorySection = () => {
         </div>
       </div>
 
-      {/* Brand Values - Full Screen Parallax Panels */}
+      {/* Brand Values - Mobile: 2x2 Grid, Desktop: Full Screen Panels */}
       <div className="relative">
-        {brandValues.map((value, index) => (
-          <BrandValueCard key={index} value={value} index={index} />
-        ))}
+        {/* Mobile Layout - 2x2 Grid */}
+        <div className="md:hidden grid grid-cols-1 gap-4 p-4">
+          {brandValues.map((value, index) => (
+            <BrandValueCard
+              key={`mobile-${index}`}
+              value={value}
+              index={index}
+            />
+          ))}
+        </div>
+
+        {/* Desktop Layout - Full Screen Panels */}
+        <div className="hidden md:block">
+          {brandValues.map((value, index) => (
+            <BrandValueCard
+              key={`desktop-${index}`}
+              value={value}
+              index={index}
+            />
+          ))}
+        </div>
       </div>
 
       {/* Our Journey Timeline */}
