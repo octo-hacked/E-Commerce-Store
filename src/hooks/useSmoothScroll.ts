@@ -51,9 +51,9 @@ export const useSmoothScroll = () => {
       if (isScrolling) return;
       
       isScrolling = true;
-      const delta = e.deltaY;
+            const delta = e.deltaY;
       const currentScroll = window.pageYOffset;
-      const targetScroll = currentScroll + (delta * 2);
+      const targetScroll = currentScroll + (delta * 3.5);
       
       window.scrollTo({
         top: targetScroll,
