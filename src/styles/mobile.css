@@ -23,13 +23,56 @@
     margin-top: 0.75rem !important;
   }
 
-  /* Optimize typography spacing */
+    /* Optimize typography spacing */
   h1, h2, h3 {
     margin-bottom: 0.5rem !important;
+    line-height: 1.2 !important;
+  }
+
+  h1 {
+    font-size: 1.875rem !important; /* 30px */
+  }
+
+  h2 {
+    font-size: 1.5rem !important; /* 24px */
+  }
+
+  h3 {
+    font-size: 1.25rem !important; /* 20px */
   }
 
   p {
     margin-bottom: 0.75rem !important;
+    font-size: 0.875rem !important; /* 14px */
+    line-height: 1.5 !important;
+  }
+
+  /* Optimize button sizes for mobile */
+  .btn, button {
+    font-size: 0.875rem !important; /* 14px */
+    padding: 0.75rem 1rem !important;
+    min-height: 44px !important;
+  }
+
+  /* Mobile text sizing utilities */
+  .text-xl {
+    font-size: 1rem !important;
+  }
+
+  .text-2xl {
+    font-size: 1.125rem !important;
+  }
+
+  .text-3xl {
+    font-size: 1.25rem !important;
+  }
+
+  .text-4xl {
+    font-size: 1.5rem !important;
+  }
+
+  .text-5xl {
+    font-size: 1.875rem !important;
   }
 
 /* Touch-friendly interactions */
