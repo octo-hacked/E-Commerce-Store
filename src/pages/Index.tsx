@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { HeroSection } from "@/components/HeroSection";
 import { CustomCursor } from "@/components/CustomCursor";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 import { ProductCarousel } from "@/components/ProductCarousel";
 import { ProductGrid } from "@/components/ProductGrid";
