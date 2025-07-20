@@ -130,8 +130,8 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         </div>
 
         {/* Product Info */}
-        <div className="p-6 space-y-4">
-          <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
+        <div className="p-4 md:p-6 space-y-3 md:space-y-4">
+          <h3 className="text-lg md:text-xl font-semibold text-foreground group-hover:text-primary transition-colors leading-tight">
             {product.name}
           </h3>
 
