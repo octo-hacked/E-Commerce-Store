@@ -103,10 +103,22 @@ export const HeroSection = () => {
               text="ELEVATE YOUR STYLE"
               className="text-5xl md:text-7xl lg:text-8xl xl:text-9xl text-gradient-primary mb-6 font-bold tracking-tight"
             />
-            <AnimatedHeadline
-              text="Luxury Redefined"
-              className="text-2xl md:text-4xl lg:text-5xl text-white/90 font-light tracking-wide"
-            />
+            <div className="md:hidden">
+              <AnimatedHeadline
+                text="Luxury"
+                className="text-2xl text-white/90 font-light tracking-wide"
+              />
+              <AnimatedHeadline
+                text="Redefined"
+                className="text-2xl text-white/90 font-light tracking-wide"
+              />
+            </div>
+            <div className="hidden md:block">
+              <AnimatedHeadline
+                text="Luxury Redefined"
+                className="text-2xl md:text-4xl lg:text-5xl text-white/90 font-light tracking-wide"
+              />
+            </div>
           </div>
 
           {/* Premium description */}
