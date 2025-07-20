@@ -167,6 +167,13 @@
     pointer-events: none;
     z-index: 9998;
   }
+
+  /* Force hide navbar on mobile */
+  @media (max-width: 767px) {
+    [data-navbar] {
+      display: none !important;
+    }
+  }
 }
 
 @layer components {
