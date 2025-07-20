@@ -60,9 +60,9 @@ export const useSmoothScroll = () => {
         behavior: 'smooth'
       });
       
-      setTimeout(() => {
+            setTimeout(() => {
         isScrolling = false;
-      }, 100);
+      }, 50);
     };
 
     // Add enhanced wheel scrolling for desktop
