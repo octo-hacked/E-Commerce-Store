@@ -129,29 +129,22 @@ export const HeroSection = () => {
               transform: `translateY(${scrollY * -0.1}px)`,
             }}
           >
-            <p className="text-base md:text-lg lg:text-xl text-white/80 mb-4 md:mb-6 max-w-3xl mx-auto font-light leading-relaxed hidden md:block">
+            <p className="text-base md:text-lg text-white/80 mb-6 max-w-4xl mx-auto font-light leading-relaxed">
               Discover our exclusive collection of premium fashion and
-              accessories crafted for the discerning individual
+              accessories crafted for the discerning individual.
             </p>
 
-            {/* Mobile simplified description */}
-            <p className="text-sm text-white/80 mb-4 max-w-2xl mx-auto font-light leading-relaxed md:hidden">
-              Premium fashion for the discerning individual
-            </p>
-
-            {/* Trust indicators - reduced on mobile */}
-            <div className="flex flex-wrap justify-center items-center gap-3 md:gap-6 text-xs md:text-sm text-white/60">
+            {/* Trust indicators */}
+            <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 text-sm text-white/70">
               <div className="flex items-center gap-2">
                 <Star className="w-4 h-4 text-amber-400" />
-                <span className="hidden sm:inline">Curated Excellence</span>
-                <span className="sm:hidden">Premium</span>
+                <span>Curated Excellence</span>
               </div>
               <div className="flex items-center gap-2">
                 <Crown className="w-4 h-4 text-amber-400" />
-                <span className="hidden sm:inline">Premium Quality</span>
-                <span className="sm:hidden">Quality</span>
+                <span>Premium Quality</span>
               </div>
-              <div className="flex items-center gap-2 hidden md:flex">
+              <div className="flex items-center gap-2">
                 <Award className="w-4 h-4 text-amber-400" />
                 <span>Exclusive Designs</span>
               </div>
