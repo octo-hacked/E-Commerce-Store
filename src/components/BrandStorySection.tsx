@@ -249,7 +249,7 @@ const TimelineItem = ({
         </div>
       </div>
 
-      {/* Desktop Layout */}
+      {/* Desktop Layout - Left/Right Alternating */}
       <div className="hidden md:flex items-center gap-8 py-12">
         {/* Timeline connector */}
         <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-px bg-primary/30">
@@ -260,7 +260,7 @@ const TimelineItem = ({
           />
         </div>
 
-        {/* Content */}
+        {/* Content - Alternating Left/Right */}
         <div
           className={`w-1/2 ${index % 2 === 0 ? "pr-12 text-right" : "pl-12 ml-auto"}`}
         >
@@ -268,6 +268,13 @@ const TimelineItem = ({
             className="bg-card border rounded-lg p-6 shadow-lg"
             whileHover={{ y: -5, boxShadow: "0 20px 50px rgba(0,0,0,0.2)" }}
             transition={{ duration: 0.3 }}
+            initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
+            animate={
+              isInView
+                ? { opacity: 1, x: 0 }
+                : { opacity: 0, x: index % 2 === 0 ? -100 : 100 }
+            }
+            transition={{ duration: 0.8, delay: index * 0.2 }}
           >
             <div
               className={`flex items-center gap-3 mb-3 ${index % 2 === 0 ? "justify-end" : "justify-start"}`}
