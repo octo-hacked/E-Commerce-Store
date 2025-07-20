@@ -46,7 +46,9 @@ export const CustomCursor = () => {
   }, [sparkleId]);
 
   useEffect(() => {
-    const fadeSparkles = setInterval(() => {
+    let fadeSparkles: NodeJS.Timeout;
+
+    fadeSparkles = setInterval(() => {
       setSparkles((prev) =>
         prev
           .map((sparkle) => ({
@@ -58,7 +60,11 @@ export const CustomCursor = () => {
       );
     }, 50);
 
-    return () => clearInterval(fadeSparkles);
+    return () => {
+      if (fadeSparkles) {
+        clearInterval(fadeSparkles);
+      }
+    };
   }, []);
 
   // Don't render custom cursor on mobile
