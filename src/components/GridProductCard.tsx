@@ -1,6 +1,6 @@
-import { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
-import { Eye } from 'lucide-react';
+import { useState, useRef } from "react";
+import { motion } from "framer-motion";
+import { Eye } from "lucide-react";
 
 interface Product {
   id: number;
@@ -20,15 +20,21 @@ interface GridProductCardProps {
   onQuickView: (product: Product) => void;
 }
 
-export const GridProductCard = ({ product, index, onQuickView }: GridProductCardProps) => {
+export const GridProductCard = ({
+  product,
+  index,
+  onQuickView,
+}: GridProductCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const [isFlipped, setIsFlipped] = useState(false);
-  const [cursorStyle, setCursorStyle] = useState<'default' | 'magnify'>('default');
+  const [cursorStyle, setCursorStyle] = useState<"default" | "magnify">(
+    "default",
+  );
   const cardRef = useRef<HTMLDivElement>(null);
 
   const handleMouseEnter = () => {
     setIsHovered(true);
-    setCursorStyle('magnify');
+    setCursorStyle("magnify");
     // Trigger image flip after a short delay
     setTimeout(() => {
       setIsFlipped(true);
@@ -38,7 +44,7 @@ export const GridProductCard = ({ product, index, onQuickView }: GridProductCard
   const handleMouseLeave = () => {
     setIsHovered(false);
     setIsFlipped(false);
-    setCursorStyle('default');
+    setCursorStyle("default");
   };
 
   const handleQuickView = (e: React.MouseEvent) => {
@@ -50,16 +56,16 @@ export const GridProductCard = ({ product, index, onQuickView }: GridProductCard
     <motion.div
       ref={cardRef}
       className={`group relative bg-card rounded-xl overflow-hidden shadow-lg border border-border hover:shadow-luxury transition-all duration-300 ${
-        cursorStyle === 'magnify' ? 'cursor-zoom-in' : 'cursor-pointer'
+        cursorStyle === "magnify" ? "cursor-zoom-in" : ""
       }`}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ 
+      transition={{
         duration: 0.6,
         delay: index * 0.1,
         type: "spring",
-        stiffness: 100 
+        stiffness: 100,
       }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -76,9 +82,9 @@ export const GridProductCard = ({ product, index, onQuickView }: GridProductCard
       <motion.button
         className="absolute top-3 right-3 z-20 w-8 h-8 bg-background/80 rounded-full flex items-center justify-center backdrop-blur-sm hover:bg-background transition-colors"
         initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ 
+        animate={{
           opacity: isHovered ? 1 : 0,
-          scale: isHovered ? 1 : 0.8 
+          scale: isHovered ? 1 : 0.8,
         }}
         transition={{ duration: 0.2 }}
         onClick={handleQuickView}
@@ -101,15 +107,15 @@ export const GridProductCard = ({ product, index, onQuickView }: GridProductCard
             className="absolute inset-0 w-full h-full object-cover"
             style={{ backfaceVisibility: "hidden" }}
           />
-          
+
           {/* Back Image */}
           <motion.img
             src={product.altImage}
             alt={`${product.name} - alternate view`}
             className="absolute inset-0 w-full h-full object-cover"
-            style={{ 
+            style={{
               backfaceVisibility: "hidden",
-              transform: "rotateY(180deg)"
+              transform: "rotateY(180deg)",
             }}
           />
         </motion.div>
@@ -132,9 +138,7 @@ export const GridProductCard = ({ product, index, onQuickView }: GridProductCard
           {product.name}
         </h3>
         <div className="flex items-center gap-2">
-          <span className="font-bold text-primary">
-            ${product.price}
-          </span>
+          <span className="font-bold text-primary">${product.price}</span>
           {product.originalPrice && (
             <span className="text-sm text-muted-foreground line-through">
               ${product.originalPrice}
@@ -144,7 +148,7 @@ export const GridProductCard = ({ product, index, onQuickView }: GridProductCard
       </div>
 
       {/* Magnifying Glass Cursor Effect */}
-      {cursorStyle === 'magnify' && (
+      {cursorStyle === "magnify" && (
         <style>
           {`
             .cursor-zoom-in {

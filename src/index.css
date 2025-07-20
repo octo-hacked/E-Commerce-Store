@@ -1,12 +1,11 @@
+/* Imports must come first */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap");
+@import "./styles/mobile.css";
+
+/* Tailwind directives */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* Luxury E-commerce Design System */
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap");
-
-/* Mobile Responsiveness Enhancements */
-@import "./styles/mobile.css";
 
 @layer base {
   :root {
@@ -130,11 +129,31 @@
   }
 
   body {
-    @apply bg-background text-foreground font-['Inter'] cursor-none;
+    @apply bg-background text-foreground font-['Inter'];
     overflow-x: hidden;
   }
 
-  /* Custom Cursor */
+  /* Hide cursor only on desktop */
+  @media (min-width: 768px) {
+    body {
+      cursor: none;
+    }
+
+    /* Ensure no cursor changes throughout the site on desktop */
+    *,
+    *:hover,
+    *:focus,
+    *:active,
+    button,
+    a,
+    input,
+    select,
+    textarea {
+      cursor: none !important;
+    }
+  }
+
+  /* Custom Cursor - Always consistent */
   .cursor-sparkle {
     position: fixed;
     pointer-events: none;
@@ -146,6 +165,20 @@
     position: fixed;
     pointer-events: none;
     z-index: 9998;
+  }
+
+  /* Force hide navbar on mobile */
+  @media (max-width: 767px) {
+    nav[data-navbar],
+    [data-navbar],
+    .navbar-mobile-hide {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      height: 0 !important;
+      overflow: hidden !important;
+    }
   }
 }
 

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useOptimizedScroll } from "@/hooks/useOptimizedScroll";
+import { useIsMobile } from "@/hooks/use-mobile";
 import {
   Search,
   ShoppingCart,
@@ -36,7 +37,7 @@ const navItems = [
 // Memoized components for better performance
 const Logo = ({ onClick }: { onClick?: () => void }) => (
   <motion.div
-    className="flex items-center cursor-pointer select-none"
+    className="flex items-center select-none"
     whileHover={{ scale: 1.05 }}
     whileTap={{ scale: 0.95 }}
     onClick={onClick}
@@ -220,7 +221,7 @@ export const UltraNavbar = ({ cartItemCount = 0, onCartOpen }: NavbarProps) => {
   return (
     <>
       <motion.nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 scroll-responsive ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 scroll-responsive navbar-mobile-hide ${
           hasScrolled
             ? "bg-background/95 backdrop-blur-md border-b border-border/20 shadow-lg navbar-backdrop"
             : "bg-transparent"

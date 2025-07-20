@@ -1,7 +1,7 @@
-import { useState, useRef, useEffect } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { ShoppingCart } from 'lucide-react';
+import { useState, useRef, useEffect } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { ShoppingCart } from "lucide-react";
 
 interface Product {
   id: number;
@@ -20,12 +20,14 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
   const [animatedPrice, setAnimatedPrice] = useState(product.price);
-  const [ripples, setRipples] = useState<Array<{ id: number; x: number; y: number }>>([]);
-  
+  const [ripples, setRipples] = useState<
+    Array<{ id: number; x: number; y: number }>
+  >([]);
+
   const cardRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  
+
   // Smooth spring animations for 3D tilt
   const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [15, -15]), {
     stiffness: 300,
@@ -51,13 +53,13 @@ export const ProductCard = ({ product }: ProductCardProps) => {
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
-    
+
     const rect = cardRef.current.getBoundingClientRect();
     const width = rect.width;
     const height = rect.height;
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
-    
+
     mouseX.set((x / width - 0.5) * 2);
     mouseY.set((y / height - 0.5) * 2);
   };
@@ -72,17 +74,17 @@ export const ProductCard = ({ product }: ProductCardProps) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
-    
+
     const newRipple = {
       id: Date.now(),
       x,
       y,
     };
-    
-    setRipples(prev => [...prev, newRipple]);
-    
+
+    setRipples((prev) => [...prev, newRipple]);
+
     setTimeout(() => {
-      setRipples(prev => prev.filter(ripple => ripple.id !== newRipple.id));
+      setRipples((prev) => prev.filter((ripple) => ripple.id !== newRipple.id));
     }, 600);
   };
 
@@ -98,7 +100,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
       }}
     >
       <motion.div
-        className="w-full h-full bg-card rounded-2xl shadow-luxury border border-border overflow-hidden group cursor-pointer"
+        className="w-full h-full bg-card rounded-2xl shadow-luxury border border-border overflow-hidden group"
         style={{
           rotateX,
           rotateY,
@@ -131,7 +133,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
             }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
           />
-          
+
           {/* Hover overlay */}
           <motion.div
             className="absolute inset-0 bg-black/20"
@@ -146,7 +148,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
             {product.name}
           </h3>
-          
+
           {/* Price with animation */}
           <div className="flex items-center gap-2">
             <motion.span
@@ -170,7 +172,6 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           >
             <ShoppingCart className="mr-2 h-4 w-4" />
             Add to Cart
-            
             {/* Ripple Effects */}
             {ripples.map((ripple) => (
               <motion.span
@@ -180,7 +181,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
                   left: ripple.x,
                   top: ripple.y,
                 }}
-                initial={{ width: 0, height: 0, x: '-50%', y: '-50%' }}
+                initial={{ width: 0, height: 0, x: "-50%", y: "-50%" }}
                 animate={{ width: 100, height: 100 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.6, ease: "easeOut" }}

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { HeroSection } from "@/components/HeroSection";
 import { CustomCursor } from "@/components/CustomCursor";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
+
 import { ProductCarousel } from "@/components/ProductCarousel";
 import { ProductGrid } from "@/components/ProductGrid";
 import { ProductPageSection } from "@/components/ProductPageSection";
@@ -29,27 +31,29 @@ const Index = () => {
   };
 
   return (
-    <MobileResponsiveLayout
-      enablePullToRefresh={true}
-      onRefresh={handleRefresh}
-      cartItemCount={cartItemCount}
-      onCartOpen={handleCartOpen}
-    >
-      <div className="min-h-screen bg-background">
-        <CustomCursor />
-        <UltraNavbar
-          cartItemCount={cartItemCount}
-          onCartOpen={handleCartOpen}
-        />
-        <HeroSection />
-        <ProductCarousel />
-        <ProductGrid />
-        <ProductPageSection />
-        <BrandStorySection />
-        <SocialProofSection />
-        <CartCheckoutSection />
-      </div>
-    </MobileResponsiveLayout>
+    <ErrorBoundary>
+      <MobileResponsiveLayout
+        enablePullToRefresh={true}
+        onRefresh={handleRefresh}
+        cartItemCount={cartItemCount}
+        onCartOpen={handleCartOpen}
+      >
+        <div className="min-h-screen bg-background">
+          <CustomCursor />
+          <UltraNavbar
+            cartItemCount={cartItemCount}
+            onCartOpen={handleCartOpen}
+          />
+          <HeroSection />
+          <ProductCarousel />
+          <ProductGrid />
+          <ProductPageSection />
+          <BrandStorySection />
+          <SocialProofSection />
+          <CartCheckoutSection />
+        </div>
+      </MobileResponsiveLayout>
+    </ErrorBoundary>
   );
 };
 
