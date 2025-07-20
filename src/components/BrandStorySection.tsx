@@ -315,7 +315,7 @@ const ProcessStep = ({
     >
       {/* Step circle */}
       <motion.div
-        className={`relative w-16 h-16 rounded-full border-2 flex items-center justify-center mb-4 transition-all duration-500 ${
+        className={`relative w-12 h-12 md:w-16 md:h-16 rounded-full border-2 flex items-center justify-center mb-3 md:mb-4 transition-all duration-500 ${
           isCompleted
             ? "bg-primary border-primary text-primary-foreground"
             : isActive
@@ -328,7 +328,7 @@ const ProcessStep = ({
           repeat: isActive && !isCompleted ? Infinity : 0,
         }}
       >
-        <span className="font-bold text-lg">{step.step}</span>
+        <span className="font-bold text-sm md:text-lg">{step.step}</span>
 
         {/* Animated border */}
         {isActive && !isCompleted && (
@@ -341,17 +341,21 @@ const ProcessStep = ({
       </motion.div>
 
       {/* Content */}
-      <div className="max-w-xs">
-        <h4 className="font-semibold text-lg mb-2">{step.title}</h4>
-        <p className="text-sm text-muted-foreground mb-3">{step.description}</p>
+      <div className="max-w-xs px-2">
+        <h4 className="font-semibold text-base md:text-lg mb-2">
+          {step.title}
+        </h4>
+        <p className="text-xs md:text-sm text-muted-foreground mb-2 md:mb-3 leading-relaxed">
+          {step.description}
+        </p>
         <Badge variant="outline" className="text-xs">
           {step.duration}
         </Badge>
       </div>
 
-      {/* Connector line */}
+      {/* Connector line - only show on desktop */}
       {index < craftingProcess.length - 1 && (
-        <div className="absolute top-8 left-full w-full h-px bg-gradient-to-r from-primary/50 to-transparent transform translate-x-8 hidden lg:block" />
+        <div className="absolute top-6 md:top-8 left-full w-full h-px bg-gradient-to-r from-primary/50 to-transparent transform translate-x-4 md:translate-x-8 hidden lg:block" />
       )}
     </motion.div>
   );
