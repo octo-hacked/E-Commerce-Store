@@ -61,11 +61,8 @@ export const HeroSection = () => {
         </div>
       </div>
 
-      {/* Main content - perfectly centered with navbar offset */}
-      <div
-        className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4"
-        style={{ marginTop: "-40px" }}
-      >
+      {/* Main content - perfectly centered */}
+      <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4 md:mt-[-40px]">
         <div className="max-w-6xl mx-auto">
           {/* Premium badge */}
           <div
