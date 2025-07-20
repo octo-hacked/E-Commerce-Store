@@ -124,17 +124,55 @@ const craftingProcess = [
   },
 ];
 
-const BrandValueCard = ({ value, index }: { value: any; index: number }) => {
+const BrandValueCard = ({
+  value,
+  index,
+  isMobile = false,
+}: {
+  value: any;
+  index: number;
+  isMobile?: boolean;
+}) => {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  if (isMobile) {
+    return (
+      <motion.div
+        ref={ref}
+        className="relative h-64 flex items-center justify-center overflow-hidden rounded-xl"
+        initial={{ opacity: 0, y: 30 }}
+        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+        transition={{ duration: 0.8, delay: index * 0.1 }}
+      >
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <img
+            src={value.image}
+            alt={value.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/70" />
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10 text-center text-white px-4">
+          <div className="mb-3 flex justify-center text-primary">
+            <div className="w-6 h-6">{value.icon}</div>
+          </div>
+
+          <h3 className="text-xl font-display font-bold mb-2">{value.title}</h3>
+
+          <p className="text-sm leading-relaxed">{value.description}</p>
+        </div>
+      </motion.div>
+    );
+  }
 
   return (
     <motion.div
       ref={ref}
-      className="relative h-screen md:h-screen flex items-center justify-center overflow-hidden"
-      style={{
-        height: "min(100vh, 500px)", // Limit height on mobile
-      }}
+      className="relative h-screen flex items-center justify-center overflow-hidden"
       initial={{ opacity: 0 }}
       animate={isInView ? { opacity: 1 } : { opacity: 0 }}
       transition={{ duration: 1, delay: index * 0.2 }}
@@ -155,18 +193,18 @@ const BrandValueCard = ({ value, index }: { value: any; index: number }) => {
       </motion.div>
 
       {/* Content */}
-      <div className="relative z-10 text-center text-white max-w-2xl px-4 md:px-8">
+      <div className="relative z-10 text-center text-white max-w-2xl px-8">
         <motion.div
-          className="mb-4 md:mb-6 flex justify-center text-primary"
+          className="mb-6 flex justify-center text-primary"
           initial={{ y: 50, opacity: 0 }}
           animate={isInView ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
         >
-          <div className="w-6 h-6 md:w-8 md:h-8">{value.icon}</div>
+          {value.icon}
         </motion.div>
 
         <motion.h2
-          className="text-3xl md:text-5xl lg:text-6xl font-display font-bold mb-3 md:mb-6"
+          className="text-5xl md:text-6xl font-display font-bold mb-6"
           initial={{ y: 50, opacity: 0 }}
           animate={isInView ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
@@ -175,7 +213,7 @@ const BrandValueCard = ({ value, index }: { value: any; index: number }) => {
         </motion.h2>
 
         <motion.p
-          className="text-base md:text-xl lg:text-2xl leading-relaxed"
+          className="text-xl md:text-2xl leading-relaxed"
           initial={{ y: 50, opacity: 0 }}
           animate={isInView ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
