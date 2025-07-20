@@ -93,7 +93,7 @@ export const GridProductCard = ({
       </motion.button>
 
       {/* Product Image with Flip Effect */}
-      <div className="relative h-64 overflow-hidden">
+      <div className="relative h-48 md:h-64 overflow-hidden">
         <motion.div
           className="w-full h-full relative"
           style={{ transformStyle: "preserve-3d" }}
