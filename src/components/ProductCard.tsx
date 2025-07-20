@@ -19,7 +19,6 @@ interface ProductCardProps {
 export const ProductCard = ({ product }: ProductCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
-  const [animatedPrice, setAnimatedPrice] = useState(product.price);
   const [ripples, setRipples] = useState<
     Array<{ id: number; x: number; y: number }>
   >([]);
@@ -37,19 +36,6 @@ export const ProductCard = ({ product }: ProductCardProps) => {
     stiffness: 300,
     damping: 30,
   });
-
-  // Price animation effect
-  useEffect(() => {
-    if (isHovered) {
-      const timer = setTimeout(() => {
-        setAnimatedPrice(product.price * 1.1); // Increase price by 10%
-        setTimeout(() => {
-          setAnimatedPrice(product.price); // Return to original
-        }, 1000);
-      }, 500);
-      return () => clearTimeout(timer);
-    }
-  }, [isHovered, product.price]);
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
