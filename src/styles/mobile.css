@@ -71,8 +71,45 @@
     font-size: 1.5rem !important;
   }
 
-  .text-5xl {
+    .text-5xl {
     font-size: 1.875rem !important;
+  }
+
+  /* Mobile performance optimizations */
+  /* Reduce animations for better performance */
+  @media (max-width: 768px) {
+    * {
+      will-change: auto !important;
+    }
+
+    /* Disable complex animations on mobile for performance */
+    [data-aos], .parallax-bg, .parallax-mid, .parallax-front {
+      transform: none !important;
+      transition: none !important;
+    }
+
+    /* Optimize images for mobile */
+    img {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: optimize-contrast;
+    }
+
+    /* Reduce motion blur effects */
+    .motion-blur, .blur-effect {
+      filter: none !important;
+    }
+
+    /* Optimize video elements */
+    video {
+      -webkit-playsinline: true;
+      playsinline: true;
+    }
+  }
+
+  /* Force hardware acceleration for key elements */
+  .navbar-item, .hero-button, .product-card {
+    transform: translateZ(0) !important;
+    backface-visibility: hidden !important;
   }
 
 /* Touch-friendly interactions */
