@@ -109,25 +109,36 @@ export const ProductCarousel = () => {
           </motion.p>
         </div>
 
+        {/* Navigation Buttons */}
+        <div className="flex justify-center gap-4 mb-8">
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={scrollLeft}
+            disabled={!canScrollLeft}
+            className="h-12 w-12 rounded-full"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={scrollRight}
+            disabled={!canScrollRight}
+            className="h-12 w-12 rounded-full"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </Button>
+        </div>
+
         {/* Carousel Container */}
         <div
           ref={containerRef}
-          className="relative overflow-hidden cursor-grab active:cursor-grabbing"
+          className="overflow-x-auto scrollbar-hide"
+          onScroll={checkScrollButtons}
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
-          <motion.div
-            className="flex gap-8 px-4"
-            style={{ x }}
-            drag="x"
-            dragElastic={0.1}
-            dragMomentum={false}
-            onDragStart={() => setIsDragging(true)}
-            onDragEnd={handleDragEnd}
-            dragConstraints={{
-              left: -(products.length * 340 - window.innerWidth + 100),
-              right: 0,
-            }}
-            whileTap={{ cursor: "grabbing" }}
-          >
+          <div className="flex gap-4 md:gap-8 px-4 pb-4">
             {products.map((product, index) => (
               <motion.div
                 key={product.id}
@@ -140,11 +151,12 @@ export const ProductCarousel = () => {
                   type: "spring",
                   stiffness: 100,
                 }}
+                className="flex-shrink-0"
               >
                 <ProductCard product={product} />
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* Scroll Hint */}
@@ -156,7 +168,7 @@ export const ProductCarousel = () => {
           transition={{ delay: 1 }}
         >
           <p className="text-muted-foreground text-sm">
-            ← Drag to explore more products →
+            Use buttons or scroll to explore more products
           </p>
         </motion.div>
       </div>
