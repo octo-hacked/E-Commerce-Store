@@ -83,8 +83,8 @@ export const MobileResponsiveLayout = ({
     }
   };
 
-  const content = (
-    <div ref={containerRef} className="min-h-screen bg-background">
+    const content = (
+    <div ref={containerRef} className="min-h-screen bg-background scrollable-content">
       {children}
     </div>
   );
@@ -118,15 +118,18 @@ export const MobileResponsiveLayout = ({
       {/* Add mobile-specific styles */}
       <style jsx global>{`
         @media (max-width: 768px) {
-          /* Smooth scrolling */
+                    /* Smooth scrolling optimized for mobile */
           html {
             scroll-behavior: smooth;
             -webkit-overflow-scrolling: touch;
+            overflow-y: auto;
           }
 
-          /* Prevent horizontal scroll */
+          /* Prevent horizontal scroll and ensure vertical scrolling */
           body {
             overflow-x: hidden;
+            overflow-y: auto;
+            touch-action: pan-y;
             -webkit-text-size-adjust: 100%;
           }
 
