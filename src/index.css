@@ -1,5 +1,6 @@
 /* Imports must come first */
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap");
+@import 'locomotive-scroll/dist/locomotive-scroll.css';
 @import "./styles/mobile.css";
 
 /* Tailwind directives */
