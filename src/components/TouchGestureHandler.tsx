@@ -312,8 +312,11 @@ export const PullToRefresh = ({
   const opacity = useTransform(y, [0, 50, 100], [0, 0.5, 1]);
   const scale = useTransform(y, [0, 100], [0.8, 1]);
 
-  const handleDragEnd = async (event: any, info: PanInfo) => {
-    if (info.offset.y > 100 && !isRefreshing) {
+    const handleDragEnd = async (event: any, info: PanInfo) => {
+    // Only trigger refresh if dragging down from the very top
+    const isAtTop = window.scrollY === 0;
+
+    if (info.offset.y > 100 && !isRefreshing && isAtTop) {
       setIsRefreshing(true);
       animate(y, 60, { duration: 0.2 });
 
@@ -352,13 +355,22 @@ export const PullToRefresh = ({
         )}
       </motion.div>
 
-      {/* Content */}
+            {/* Content */}
       <motion.div
         style={{ y }}
         drag="y"
         dragConstraints={{ top: 0, bottom: 0 }}
         dragElastic={0.3}
+        dragDirectionLock={true}
+        dragMomentum={false}
         onDragEnd={handleDragEnd}
+        onDragStart={(event, info) => {
+          // Only allow drag if at the top of the page
+          if (window.scrollY > 0) {
+            event.preventDefault();
+            return false;
+          }
+        }}
       >
         {children}
       </motion.div>
