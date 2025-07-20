@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import floatingProductsImage from '@/assets/floating-products.png';
+import { useEffect, useState } from "react";
+import floatingProductsImage from "@/assets/floating-products.png";
 
 interface FloatingProduct {
   id: number;
@@ -22,13 +22,15 @@ export const FloatingProducts = () => {
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      const x = (e.clientX / window.innerWidth) * 100;
-      const y = (e.clientY / window.innerHeight) * 100;
-      setMousePosition({ x, y });
+      if (window.innerWidth && window.innerHeight) {
+        const x = (e.clientX / window.innerWidth) * 100;
+        const y = (e.clientY / window.innerHeight) * 100;
+        setMousePosition({ x, y });
+      }
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
   return (
@@ -36,7 +38,7 @@ export const FloatingProducts = () => {
       {products.map((product) => {
         const offsetX = (mousePosition.x - 50) * 0.02;
         const offsetY = (mousePosition.y - 50) * 0.02;
-        
+
         return (
           <div
             key={product.id}
@@ -45,7 +47,7 @@ export const FloatingProducts = () => {
               left: `${product.baseX + offsetX}%`,
               top: `${product.baseY + offsetY}%`,
               transform: `scale(${product.scale}) rotate(${product.rotation}deg)`,
-              transition: 'all 0.3s ease-out',
+              transition: "all 0.3s ease-out",
               animationDelay: `${product.id * 0.5}s`,
             }}
           >
