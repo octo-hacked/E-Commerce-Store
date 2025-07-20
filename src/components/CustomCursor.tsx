@@ -12,16 +12,19 @@ interface Sparkle {
 export const CustomCursor = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [sparkles, setSparkles] = useState<Sparkle[]>([]);
-  const [sparkleId, setSparkleId] = useState(0);
   const isMobile = useIsMobile();
 
   useEffect(() => {
+    let sparkleCounter = 0;
+
     const handleMouseMove = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
 
       // Create sparkle trail with consistent frequency
       setSparkles((prev) => {
-        const uniqueId = sparkleId + Date.now(); // Ensure absolutely unique ID
+        // Use performance.now() for higher precision + counter for uniqueness
+        const uniqueId =
+          Math.floor(performance.now() * 1000) + sparkleCounter++;
         const newSparkle: Sparkle = {
           id: uniqueId,
           x: e.clientX,
@@ -31,7 +34,6 @@ export const CustomCursor = () => {
         };
         return [...prev.slice(-19), newSparkle]; // Keep 19 + new one = 20 total
       });
-      setSparkleId((prev) => prev + 1);
     };
 
     const handleMouseLeave = () => {
