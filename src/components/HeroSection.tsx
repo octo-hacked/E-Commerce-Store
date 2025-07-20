@@ -76,8 +76,8 @@ export const HeroSection = () => {
         </div>
       </div>
 
-      {/* Main content - perfectly centered */}
-      <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4 py-16 md:py-0">
+            {/* Main content - perfectly centered */}
+      <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-3 py-8 md:px-4 md:py-0">
         <div className="max-w-6xl mx-auto space-y-6 md:space-y-8">
           {/* Premium badge */}
           <div
