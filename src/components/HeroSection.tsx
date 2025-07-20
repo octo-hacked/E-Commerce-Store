@@ -89,6 +89,7 @@ export const HeroSection = () => {
             className="mb-8 parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.2}px)`,
+              willChange: "transform",
             }}
           >
             <AnimatedHeadline
