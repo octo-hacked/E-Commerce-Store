@@ -70,6 +70,7 @@ export const HeroSection = () => {
             className="mb-8 parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.25}px)`,
+              willChange: "transform",
               opacity: 0,
               animation: "fade-in 1s ease-out 0.5s forwards",
             }}
