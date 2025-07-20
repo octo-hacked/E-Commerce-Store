@@ -223,7 +223,7 @@ export const ProductGrid = () => {
               Full Collection
             </motion.h2>
             <motion.p
-              className="text-base md:text-xl text-muted-foreground"
+                            className="text-sm md:text-xl text-muted-foreground"
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
