@@ -91,7 +91,7 @@ export const HeroSection = () => {
               variant="outline"
               className="bg-black/20 backdrop-blur-sm border-amber-400/50 text-amber-400 px-6 py-2 text-sm font-medium uppercase tracking-wider"
             >
-              <Star className="w-3 h-3 mr-2" />
+              <Crown className="w-3 h-3 mr-2" />
               Luxury Collection 2024
             </Badge>
           </div>
