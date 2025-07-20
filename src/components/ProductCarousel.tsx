@@ -71,16 +71,42 @@ export const ProductCarousel = () => {
 
   const scrollLeft = () => {
     if (!containerRef.current) return;
-    const cardWidth = window.innerWidth < 768 ? 280 : 340;
-    containerRef.current.scrollBy({ left: -cardWidth * 2, behavior: "smooth" });
+    const isMobile = window.innerWidth < 768;
+    const cardWidth = isMobile ? 280 : 320; // Match ProductCard min-width
+    const gap = isMobile ? 16 : 32; // Match gap-4 md:gap-8 (16px and 32px)
+    const scrollAmount = (cardWidth + gap) * 2; // Scroll exactly 2 cards + gaps
+
+    containerRef.current.scrollBy({ left: -scrollAmount, behavior: "smooth" });
     setTimeout(checkScrollButtons, 300);
   };
 
   const scrollRight = () => {
     if (!containerRef.current) return;
-    const cardWidth = window.innerWidth < 768 ? 280 : 340;
-    containerRef.current.scrollBy({ left: cardWidth * 2, behavior: "smooth" });
+    const isMobile = window.innerWidth < 768;
+    const cardWidth = isMobile ? 280 : 320; // Match ProductCard min-width
+    const gap = isMobile ? 16 : 32; // Match gap-4 md:gap-8 (16px and 32px)
+    const scrollAmount = (cardWidth + gap) * 2; // Scroll exactly 2 cards + gaps
+
+    containerRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
     setTimeout(checkScrollButtons, 300);
+  };
+
+  // Prevent vertical scrolling when hovering over carousel
+  const handleWheel = (e: React.WheelEvent) => {
+    if (!containerRef.current) return;
+
+    // Only prevent default if scrolling horizontally or if we can scroll horizontally
+    if (
+      Math.abs(e.deltaX) > Math.abs(e.deltaY) ||
+      canScrollLeft ||
+      canScrollRight
+    ) {
+      e.preventDefault();
+      containerRef.current.scrollBy({
+        left: e.deltaY + e.deltaX,
+        behavior: "smooth",
+      });
+    }
   };
 
   return (
