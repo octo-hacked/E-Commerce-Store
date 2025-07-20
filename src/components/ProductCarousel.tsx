@@ -1,12 +1,14 @@
-import { useRef, useEffect, useState } from 'react';
-import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
-import { ProductCard } from './ProductCard';
-import product1 from '@/assets/product-1.jpg';
-import product2 from '@/assets/product-2.jpg';
-import product3 from '@/assets/product-3.jpg';
-import product4 from '@/assets/product-4.jpg';
-import product5 from '@/assets/product-5.jpg';
-import product6 from '@/assets/product-6.jpg';
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ProductCard } from "./ProductCard";
+import product1 from "@/assets/product-1.jpg";
+import product2 from "@/assets/product-2.jpg";
+import product3 from "@/assets/product-3.jpg";
+import product4 from "@/assets/product-4.jpg";
+import product5 from "@/assets/product-5.jpg";
+import product6 from "@/assets/product-6.jpg";
 
 const products = [
   {
@@ -15,14 +17,14 @@ const products = [
     price: 599.99,
     originalPrice: 799.99,
     image: product1,
-    badge: "Bestseller"
+    badge: "Bestseller",
   },
   {
     id: 2,
     name: "Premium Gold Watch",
     price: 1299.99,
     image: product2,
-    badge: "New"
+    badge: "New",
   },
   {
     id: 3,
@@ -36,7 +38,7 @@ const products = [
     name: "Diamond Necklace",
     price: 2499.99,
     image: product4,
-    badge: "Limited"
+    badge: "Limited",
   },
   {
     id: 5,
@@ -50,7 +52,7 @@ const products = [
     name: "Silk Scarf",
     price: 129.99,
     image: product6,
-    badge: "Trending"
+    badge: "Trending",
   },
 ];
 
@@ -59,7 +61,7 @@ export const ProductCarousel = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const velocity = useMotionValue(0);
-  
+
   // Create momentum scrolling effect
   const momentum = useTransform(x, (latest) => latest);
 
@@ -91,14 +93,14 @@ export const ProductCarousel = () => {
 
   const handleDragEnd = () => {
     setIsDragging(false);
-    
+
     // Add momentum effect
     const currentVelocity = velocity.get();
     const currentX = x.get();
-    
+
     if (Math.abs(currentVelocity) > 0.1) {
       const finalX = currentX + currentVelocity * 100; // Momentum multiplier
-      
+
       animate(x, finalX, {
         type: "spring",
         stiffness: 100,
@@ -134,7 +136,7 @@ export const ProductCarousel = () => {
         </div>
 
         {/* Carousel Container */}
-        <div 
+        <div
           ref={containerRef}
           className="relative overflow-hidden cursor-grab active:cursor-grabbing"
         >
@@ -158,11 +160,11 @@ export const ProductCarousel = () => {
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ 
+                transition={{
                   duration: 0.6,
                   delay: index * 0.1,
                   type: "spring",
-                  stiffness: 100 
+                  stiffness: 100,
                 }}
               >
                 <ProductCard product={product} />
