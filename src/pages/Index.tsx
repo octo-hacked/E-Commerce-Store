@@ -17,8 +17,7 @@ const Index = () => {
   const [cartItemCount, setCartItemCount] = useState(3); // Mock cart count
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  // Ensure proper mobile scrolling
-  useMobileScroll();
+  
 
   const handleRefresh = async () => {
     // Simulate refresh action
