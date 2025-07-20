@@ -469,22 +469,22 @@ export const BrandStorySection = () => {
       <div ref={timelineRef} className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
           <motion.div
-            className="text-center mb-16"
+            className="text-center mb-12 md:mb-16"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-5xl font-display font-bold mb-6">
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-4 md:mb-6">
               Our Journey
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto px-4">
               From humble beginnings to global recognition, every milestone has
               shaped who we are today.
             </p>
           </motion.div>
 
-          <div className="relative max-w-6xl mx-auto">
+          <div className="relative max-w-6xl mx-auto px-4 md:px-0">
             {timeline.map((item, index) => (
               <TimelineItem
                 key={index}
