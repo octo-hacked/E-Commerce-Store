@@ -2,7 +2,7 @@
 
 /* Touch-friendly interactions */
 @media (max-width: 768px) {
-  /* Improve touch targets */
+    /* Improve touch targets */
   button,
   a,
   input,
@@ -15,12 +15,22 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Smooth scrolling */
+  /* Ensure scrollable containers work properly */
+  .scrollable-content {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+
+    /* Smooth scrolling optimized for mobile */
   html {
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     -webkit-text-size-adjust: 100%;
     -ms-text-size-adjust: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
   /* High-performance navbar optimizations */
@@ -80,10 +90,12 @@
     transform: translateZ(0);
   }
 
-  /* Prevent horizontal scroll */
+    /* Prevent horizontal scroll and ensure vertical scrolling */
   body {
     overflow-x: hidden;
+    overflow-y: auto;
     position: relative;
+    touch-action: pan-y;
   }
 
   /* Enhanced button feedback */

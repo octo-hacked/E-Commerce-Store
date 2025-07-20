@@ -165,7 +165,7 @@ export const TouchGestureHandler = ({
     // Only enable drag if there are swipe handlers
   const hasSwipeHandlers = onSwipeLeft || onSwipeRight || onSwipeUp || onSwipeDown;
 
-  return (
+    return (
     <motion.div
       ref={constraintsRef}
       className={`relative overflow-hidden ${className}`}
@@ -173,6 +173,8 @@ export const TouchGestureHandler = ({
       drag={hasSwipeHandlers}
       dragConstraints={hasSwipeHandlers ? { left: 0, right: 0, top: 0, bottom: 0 } : undefined}
       dragElastic={hasSwipeHandlers ? 0.2 : undefined}
+      dragDirectionLock={true}
+      dragMomentum={false}
       onDragEnd={hasSwipeHandlers ? handleDragEnd : undefined}
       onClick={handleTap}
       whileTap={{ scale: enableBounce ? 0.98 : 1 }}
@@ -310,8 +312,11 @@ export const PullToRefresh = ({
   const opacity = useTransform(y, [0, 50, 100], [0, 0.5, 1]);
   const scale = useTransform(y, [0, 100], [0.8, 1]);
 
-  const handleDragEnd = async (event: any, info: PanInfo) => {
-    if (info.offset.y > 100 && !isRefreshing) {
+    const handleDragEnd = async (event: any, info: PanInfo) => {
+    // Only trigger refresh if dragging down from the very top
+    const isAtTop = window.scrollY === 0;
+
+    if (info.offset.y > 100 && !isRefreshing && isAtTop) {
       setIsRefreshing(true);
       animate(y, 60, { duration: 0.2 });
 
@@ -350,13 +355,22 @@ export const PullToRefresh = ({
         )}
       </motion.div>
 
-      {/* Content */}
+            {/* Content */}
       <motion.div
         style={{ y }}
         drag="y"
         dragConstraints={{ top: 0, bottom: 0 }}
         dragElastic={0.3}
+        dragDirectionLock={true}
+        dragMomentum={false}
         onDragEnd={handleDragEnd}
+        onDragStart={(event, info) => {
+          // Only allow drag if at the top of the page
+          if (window.scrollY > 0) {
+            event.preventDefault();
+            return false;
+          }
+        }}
       >
         {children}
       </motion.div>
