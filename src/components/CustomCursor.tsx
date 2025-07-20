@@ -61,6 +61,11 @@ export const CustomCursor = () => {
     return () => clearInterval(fadeSparkles);
   }, []);
 
+  // Don't render custom cursor on mobile
+  if (isMobile) {
+    return null;
+  }
+
   return (
     <>
       {/* Main cursor - always the same appearance */}
