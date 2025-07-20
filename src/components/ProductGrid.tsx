@@ -252,8 +252,8 @@ export const ProductGrid = () => {
           </motion.div>
         </div>
 
-        {/* Product Grid - Masonry Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {/* Product Grid - Mobile: 2 columns, Desktop: 3-4 columns */}
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-6">
           {filteredProducts.map((product, index) => (
             <GridProductCard
               key={product.id}
@@ -263,6 +263,66 @@ export const ProductGrid = () => {
             />
           ))}
         </div>
+
+        {/* CTA Section */}
+        <motion.div
+          className="mt-16 md:mt-20 text-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        >
+          <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 rounded-3xl p-8 md:p-12 border border-primary/20">
+            <motion.h3
+              className="text-2xl md:text-4xl font-bold text-foreground mb-3 md:mb-4"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              Discover More Luxury
+            </motion.h3>
+            <motion.p
+              className="text-sm md:text-lg text-muted-foreground mb-6 md:mb-8 max-w-2xl mx-auto"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+            >
+              Experience our complete collection with exclusive pieces, limited
+              editions, and personalized recommendations just for you.
+            </motion.p>
+            <motion.div
+              className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+            >
+              <Button
+                size="lg"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 text-base md:text-lg font-semibold"
+                onClick={() => {
+                  // Navigate to full collection page
+                  window.location.href = "/collection";
+                }}
+              >
+                View Full Collection
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                className="px-8 py-3 text-base md:text-lg"
+                onClick={() => {
+                  // Navigate to personalized recommendations
+                  window.location.href = "/recommendations";
+                }}
+              >
+                Get Personalized Picks
+              </Button>
+            </motion.div>
+          </div>
+        </motion.div>
 
         {/* Empty State */}
         {filteredProducts.length === 0 && (
