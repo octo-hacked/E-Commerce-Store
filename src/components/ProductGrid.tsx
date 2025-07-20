@@ -194,7 +194,7 @@ export const ProductGrid = () => {
   const shadowOffset = Math.max(0, (scrollY - 800) * 0.1);
 
   return (
-    <section className="py-20 bg-background relative overflow-hidden">
+        <section className="py-8 md:py-20 bg-background relative overflow-hidden">
       {/* Parallax Depth Shadows */}
       <motion.div
         className="absolute inset-0 pointer-events-none"
