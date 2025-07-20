@@ -28,7 +28,7 @@ export const HeroSection = () => {
   }, []);
 
   return (
-    <section className="relative h-screen overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 min-h-[100vh]">
+    <section className="relative h-screen overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
       {/* Background with enhanced parallax */}
       <div
         className="absolute inset-0 parallax-bg"
