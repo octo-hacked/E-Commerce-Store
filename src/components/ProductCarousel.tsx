@@ -58,57 +58,30 @@ const products = [
 ];
 
 export const ProductCarousel = () => {
-  const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const velocity = useMotionValue(0);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
-  // Create momentum scrolling effect
-  const momentum = useTransform(x, (latest) => latest);
+  const checkScrollButtons = () => {
+    if (!containerRef.current) return;
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
+    const { scrollLeft, scrollWidth, clientWidth } = containerRef.current;
+    setCanScrollLeft(scrollLeft > 0);
+    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
+  };
 
-    let rafId: number;
-    let lastTime = 0;
-    let lastX = x.get();
+  const scrollLeft = () => {
+    if (!containerRef.current) return;
+    const cardWidth = window.innerWidth < 768 ? 280 : 340;
+    containerRef.current.scrollBy({ left: -cardWidth * 2, behavior: "smooth" });
+    setTimeout(checkScrollButtons, 300);
+  };
 
-    const updateVelocity = (time: number) => {
-      if (lastTime) {
-        const dt = time - lastTime;
-        const dx = x.get() - lastX;
-        velocity.set(dx / dt);
-      }
-      lastTime = time;
-      lastX = x.get();
-      rafId = requestAnimationFrame(updateVelocity);
-    };
-
-    rafId = requestAnimationFrame(updateVelocity);
-
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, [x, velocity]);
-
-  const handleDragEnd = () => {
-    setIsDragging(false);
-
-    // Add momentum effect
-    const currentVelocity = velocity.get();
-    const currentX = x.get();
-
-    if (Math.abs(currentVelocity) > 0.1) {
-      const finalX = currentX + currentVelocity * 100; // Momentum multiplier
-
-      animate(x, finalX, {
-        type: "spring",
-        stiffness: 100,
-        damping: 20,
-        restDelta: 0.01,
-      });
-    }
+  const scrollRight = () => {
+    if (!containerRef.current) return;
+    const cardWidth = window.innerWidth < 768 ? 280 : 340;
+    containerRef.current.scrollBy({ left: cardWidth * 2, behavior: "smooth" });
+    setTimeout(checkScrollButtons, 300);
   };
 
   return (
