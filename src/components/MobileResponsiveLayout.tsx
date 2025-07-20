@@ -21,8 +21,9 @@ export const MobileResponsiveLayout = ({
   const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const { scrollY } = useScroll({
+    const { scrollY } = useScroll({
     target: containerRef,
+    offset: ["start start", "end end"]
   });
 
   // Hide navigation on scroll down, show on scroll up
