@@ -103,7 +103,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         )}
 
         {/* Product Image */}
-        <div className="relative h-64 overflow-hidden">
+        <div className="relative h-48 md:h-64 overflow-hidden">
           {!isImageLoaded && (
             <div className="w-full h-full bg-muted animate-pulse">
               <div className="w-full h-full bg-gradient-to-r from-muted via-muted-foreground/10 to-muted animate-shimmer" />
