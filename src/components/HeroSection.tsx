@@ -99,22 +99,22 @@ export const HeroSection = () => {
           >
             <AnimatedHeadline
               text="ELEVATE YOUR STYLE"
-              className="text-4xl md:text-7xl lg:text-8xl xl:text-9xl text-gradient-primary mb-2 md:mb-4 font-bold tracking-tight"
+              className="text-4xl md:text-7xl lg:text-8xl xl:text-9xl text-gradient-primary mb-1 md:mb-2 font-bold tracking-tight"
             />
             <div className="md:hidden">
               <AnimatedHeadline
                 text="Luxury"
-                className="text-xl text-white/90 font-light tracking-wide"
+                className="text-2xl text-white/90 font-light tracking-wide"
               />
               <AnimatedHeadline
                 text="Redefined"
-                className="text-xl text-white/90 font-light tracking-wide"
+                className="text-2xl text-white/90 font-light tracking-wide"
               />
             </div>
             <div className="hidden md:block">
               <AnimatedHeadline
                 text="Luxury Redefined"
-                className="text-2xl md:text-4xl lg:text-5xl text-white/90 font-light tracking-wide"
+                className="text-4xl md:text-5xl lg:text-6xl text-white/90 font-light tracking-wide"
               />
             </div>
           </div>
@@ -126,22 +126,29 @@ export const HeroSection = () => {
               transform: `translateY(${scrollY * -0.1}px)`,
             }}
           >
-            <p className="text-base md:text-lg lg:text-xl text-white/80 mb-4 md:mb-6 max-w-3xl mx-auto font-light leading-relaxed">
+            <p className="text-base md:text-lg lg:text-xl text-white/80 mb-4 md:mb-6 max-w-3xl mx-auto font-light leading-relaxed hidden md:block">
               Discover our exclusive collection of premium fashion and
               accessories crafted for the discerning individual
             </p>
 
-            {/* Trust indicators */}
+            {/* Mobile simplified description */}
+            <p className="text-sm text-white/80 mb-4 max-w-2xl mx-auto font-light leading-relaxed md:hidden">
+              Premium fashion for the discerning individual
+            </p>
+
+            {/* Trust indicators - reduced on mobile */}
             <div className="flex flex-wrap justify-center items-center gap-3 md:gap-6 text-xs md:text-sm text-white/60">
               <div className="flex items-center gap-2">
                 <Star className="w-4 h-4 text-amber-400" />
-                <span>Curated Excellence</span>
+                <span className="hidden sm:inline">Curated Excellence</span>
+                <span className="sm:hidden">Premium</span>
               </div>
               <div className="flex items-center gap-2">
                 <Crown className="w-4 h-4 text-amber-400" />
-                <span>Premium Quality</span>
+                <span className="hidden sm:inline">Premium Quality</span>
+                <span className="sm:hidden">Quality</span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 hidden md:flex">
                 <Award className="w-4 h-4 text-amber-400" />
                 <span>Exclusive Designs</span>
               </div>
@@ -172,30 +179,30 @@ export const HeroSection = () => {
             </Button>
           </div>
 
-          {/* Premium stats */}
+          {/* Premium stats - simplified on mobile */}
           <div
-            className="grid grid-cols-3 gap-4 md:gap-8 max-w-2xl mx-auto parallax-front"
+            className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 max-w-2xl mx-auto parallax-front"
             style={{
               transform: `translateY(${scrollY * -0.05}px)`,
             }}
           >
             <div className="text-center">
-              <div className="text-lg md:text-2xl lg:text-3xl font-bold text-white mb-1">
+              <div className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-1">
                 50K+
               </div>
               <div className="text-xs md:text-sm text-white/60 uppercase tracking-wider">
-                Happy Clients
+                Clients
               </div>
             </div>
             <div className="text-center">
-              <div className="text-lg md:text-2xl lg:text-3xl font-bold text-white mb-1">
+              <div className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-1">
                 500+
               </div>
               <div className="text-xs md:text-sm text-white/60 uppercase tracking-wider">
-                Premium Items
+                Items
               </div>
             </div>
-            <div className="text-center">
+            <div className="text-center hidden md:block">
               <div className="text-lg md:text-2xl lg:text-3xl font-bold text-white mb-1">
                 15+
               </div>
