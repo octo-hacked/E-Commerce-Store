@@ -135,17 +135,13 @@ export const ProductCard = ({ product }: ProductCardProps) => {
             {product.name}
           </h3>
 
-          {/* Price with animation */}
+          {/* Price */}
           <div className="flex items-center gap-2">
-            <motion.span
-              className="text-2xl font-bold text-primary"
-              animate={{ scale: animatedPrice !== product.price ? 1.1 : 1 }}
-              transition={{ type: "spring", stiffness: 400, damping: 10 }}
-            >
-              ${animatedPrice.toFixed(2)}
-            </motion.span>
+            <span className="text-xl md:text-2xl font-bold text-primary">
+              ${product.price.toFixed(2)}
+            </span>
             {product.originalPrice && (
-              <span className="text-lg text-muted-foreground line-through">
+              <span className="text-sm md:text-lg text-muted-foreground line-through">
                 ${product.originalPrice}
               </span>
             )}
