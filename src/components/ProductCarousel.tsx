@@ -147,8 +147,8 @@ export const ProductCarousel = () => {
           </motion.p>
         </div>
 
-        {/* Navigation Buttons */}
-        <div className="flex justify-center gap-4 mb-8">
+        {/* Navigation Buttons - Hidden on mobile */}
+        <div className="hidden md:flex justify-center gap-4 mb-8">
           <Button
             variant="outline"
             size="icon"
