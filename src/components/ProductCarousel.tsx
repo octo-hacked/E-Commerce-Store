@@ -108,18 +108,23 @@ export const ProductCarousel = () => {
     const isMobile = window.innerWidth < 768;
     if (isMobile) return;
 
-    // Only prevent default if scrolling horizontally or if we can scroll horizontally
-    if (
-      Math.abs(e.deltaX) > Math.abs(e.deltaY) ||
-      canScrollLeft ||
-      canScrollRight
-    ) {
+    // Only handle horizontal scrolling when:
+    // 1. User is explicitly scrolling horizontally (deltaX > 0), OR
+    // 2. User is scrolling vertically but with shift key held (common UX pattern), OR
+    // 3. User is scrolling with a very small vertical delta (likely trackpad horizontal gesture)
+    const isHorizontalIntent =
+      Math.abs(e.deltaX) > 0 ||
+      (e.shiftKey && Math.abs(e.deltaY) > 0) ||
+      (Math.abs(e.deltaY) > 0 && Math.abs(e.deltaY) < 10);
+
+    if (isHorizontalIntent && (canScrollLeft || canScrollRight)) {
       e.preventDefault();
       containerRef.current.scrollBy({
-        left: e.deltaY + e.deltaX,
+        left: e.deltaX || e.deltaY,
         behavior: "smooth",
       });
     }
+    // Otherwise, allow normal vertical page scrolling
   };
 
   return (
