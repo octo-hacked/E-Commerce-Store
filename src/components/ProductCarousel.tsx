@@ -184,7 +184,7 @@ export const ProductCarousel = () => {
             maxHeight: "none" // Remove any height restrictions
           }}
         >
-          <div className="flex gap-4 md:gap-8 px-4 pb-4">
+          <div className="flex gap-4 md:gap-8 px-4 pb-4" style={{ height: "auto", alignItems: "stretch" }}>
             {products.map((product, index) => (
               <motion.div
                 key={product.id}
