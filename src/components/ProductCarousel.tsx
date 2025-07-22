@@ -211,7 +211,8 @@ export const ProductCarousel = () => {
           transition={{ delay: 1 }}
         >
           <p className="text-muted-foreground text-sm">
-            Use buttons or scroll to explore more products
+            <span className="md:hidden">Swipe horizontally to explore more products</span>
+            <span className="hidden md:inline">Use buttons or scroll to explore more products</span>
           </p>
         </motion.div>
       </div>
