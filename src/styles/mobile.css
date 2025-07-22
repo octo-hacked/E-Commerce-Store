@@ -112,6 +112,32 @@
     backface-visibility: hidden !important;
   }
 
+  /* Product carousel mobile optimizations */
+  .overflow-x-auto {
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .overflow-x-auto::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Ensure carousel cards don't overflow vertically on mobile */
+  .product-carousel-container {
+    height: auto !important;
+    max-height: 480px !important;
+    overflow-y: hidden !important;
+  }
+
+  /* Mobile carousel specific fixes */
+  .mobile-carousel-fix {
+    touch-action: pan-x !important;
+    overscroll-behavior-x: contain !important;
+    overscroll-behavior-y: auto !important;
+  }
+
 /* Touch-friendly interactions */
     /* Improve touch targets */
   button,
