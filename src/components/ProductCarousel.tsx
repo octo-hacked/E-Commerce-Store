@@ -177,7 +177,7 @@ export const ProductCarousel = () => {
         {/* Carousel Container */}
         <div
           ref={containerRef}
-          className="overflow-x-auto overflow-y-hidden scrollbar-hide"
+          className="overflow-x-auto overflow-y-hidden scrollbar-hide product-carousel-container mobile-carousel-fix md:overflow-y-visible"
           onScroll={checkScrollButtons}
           style={{
             scrollbarWidth: "none",
