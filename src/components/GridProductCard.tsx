@@ -53,6 +53,13 @@ export const GridProductCard = ({
     onQuickView(product);
   };
 
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    // Add to cart functionality
+    console.log(`Added ${product.name} to cart`);
+    // You can add your cart logic here
+  };
+
   return (
     <motion.div
       ref={cardRef}
