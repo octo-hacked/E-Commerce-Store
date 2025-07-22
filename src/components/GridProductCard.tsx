@@ -160,15 +160,15 @@ export const GridProductCard = ({
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{
-            opacity: isHovered ? 1 : 0.7,
-            y: isHovered ? 0 : 10
+            opacity: 1, // Always fully visible on mobile
+            y: 0 // Always in position on mobile
           }}
           transition={{ duration: 0.2 }}
         >
           <Button
             onClick={handleAddToCart}
             size="sm"
-            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs md:text-sm py-2 h-8 md:h-9"
+            className="w-full bg-gradient-to-r from-primary to-amber-500 hover:from-primary/90 hover:to-amber-500/90 text-primary-foreground text-xs md:text-sm py-2 h-8 md:h-9 font-semibold shadow-lg active:scale-95 transition-all duration-200"
           >
             <ShoppingCart className="w-3 h-3 md:w-4 md:h-4 mr-1" />
             Add to Cart
