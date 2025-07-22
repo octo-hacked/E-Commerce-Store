@@ -100,9 +100,13 @@ export const ProductCarousel = () => {
     setTimeout(checkScrollButtons, 300);
   };
 
-  // Prevent vertical scrolling when hovering over carousel
+  // Handle wheel events only on desktop to prevent mobile scroll issues
   const handleWheel = (e: React.WheelEvent) => {
     if (!containerRef.current) return;
+
+    // Skip wheel handling on mobile/touch devices
+    const isMobile = window.innerWidth < 768;
+    if (isMobile) return;
 
     // Only prevent default if scrolling horizontally or if we can scroll horizontally
     if (
