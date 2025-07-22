@@ -173,13 +173,15 @@ export const ProductCarousel = () => {
         {/* Carousel Container */}
         <div
           ref={containerRef}
-          className="overflow-x-auto scrollbar-hide"
+          className="overflow-x-auto overflow-y-visible scrollbar-hide"
           onScroll={checkScrollButtons}
           onWheel={handleWheel}
           style={{
             scrollbarWidth: "none",
             msOverflowStyle: "none",
-            touchAction: "pan-x" // Allow only horizontal panning on mobile
+            touchAction: "pan-x", // Allow only horizontal panning on mobile
+            height: "auto", // Ensure auto height
+            maxHeight: "none" // Remove any height restrictions
           }}
         >
           <div className="flex gap-4 md:gap-8 px-4 pb-4">
