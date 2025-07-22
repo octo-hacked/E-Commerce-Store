@@ -193,15 +193,19 @@ export const UltraNavbar = ({ cartItemCount = 0, onCartOpen }: NavbarProps) => {
   const toggleMenu = useCallback(() => setIsMenuOpen((prev) => !prev), []);
   const toggleSearch = useCallback(() => setIsSearchOpen((prev) => !prev), []);
 
+  const navigate = useNavigate();
+
   const handleNavClick = useCallback(
     (href: string) => {
       closeMenu();
       if (href.startsWith("#")) {
         const element = document.querySelector(href);
         element?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        navigate(href);
       }
     },
-    [closeMenu],
+    [closeMenu, navigate],
   );
 
   // Memoized navigation items
