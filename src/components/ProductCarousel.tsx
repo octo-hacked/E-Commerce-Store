@@ -136,37 +136,6 @@ export const ProductCarousel = () => {
     setTimeout(checkScrollButtons, 300);
   }, [canScrollRight, isMobile, checkScrollButtons]);
 
-<<<<<<< HEAD
-  // Handle wheel events only on desktop to prevent mobile scroll issues
-  const handleWheel = (e: React.WheelEvent) => {
-    if (!containerRef.current) return;
-
-    // Skip wheel handling on mobile/touch devices
-    const isMobile = window.innerWidth < 768;
-    if (isMobile) return;
-
-    // Only handle if we can actually scroll the carousel
-    if (!(canScrollLeft || canScrollRight)) return;
-
-    // Capture ALL scroll events within the carousel section
-    e.preventDefault();
-    e.stopPropagation();
-
-    // Convert vertical scroll to horizontal movement
-    const scrollAmount = e.deltaX !== 0 ? e.deltaX : e.deltaY;
-
-    containerRef.current.scrollBy({
-      left: scrollAmount,
-      behavior: "smooth",
-    });
-  };
-
-  return (
-        <section
-          className="py-8 md:py-20 bg-background overflow-hidden"
-          onWheel={handleWheel}
-        >
-=======
   // Enhanced wheel handling for desktop only
   const handleWheel = useCallback((e: React.WheelEvent) => {
     // Only handle on desktop when hovering
@@ -238,8 +207,7 @@ export const ProductCarousel = () => {
   }, [isMobile]);
 
   return (
-    <section className="py-20 bg-background">
->>>>>>> origin/main
+    <section className="py-8 md:py-20 bg-background">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -263,69 +231,6 @@ export const ProductCarousel = () => {
           </motion.p>
         </div>
 
-<<<<<<< HEAD
-        {/* Navigation Buttons - Hidden on mobile */}
-        <div className="hidden md:flex justify-center gap-4 mb-8">
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={scrollLeft}
-            disabled={!canScrollLeft}
-            className="h-12 w-12 rounded-full"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={scrollRight}
-            disabled={!canScrollRight}
-            className="h-12 w-12 rounded-full"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </Button>
-        </div>
-
-        {/* Carousel Container */}
-        <div
-          ref={containerRef}
-          className="overflow-x-auto overflow-y-hidden scrollbar-hide product-carousel-container mobile-carousel-fix md:overflow-y-visible"
-          onScroll={checkScrollButtons}
-          style={{
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-            touchAction: "pan-x", // Allow only horizontal panning on mobile
-            height: "auto", // Ensure auto height
-            maxHeight: "500px" // Constrain height on mobile to prevent vertical scroll
-          }}
-        >
-          <div
-            className="flex gap-4 md:gap-8 px-4 pb-4"
-            style={{
-              height: "auto",
-              alignItems: "flex-start",
-              minHeight: "400px", // Ensure consistent height
-              maxHeight: "450px" // Prevent overflow on mobile
-            }}
-          >
-            {products.map((product, index) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.1,
-                  type: "spring",
-                  stiffness: 100,
-                }}
-                className="flex-shrink-0"
-              >
-                <ProductCard product={product} />
-              </motion.div>
-            ))}
-=======
         {/* Navigation Buttons - Desktop Only */}
         {!isMobile && (
           <div className="flex justify-center gap-4 mb-8">
@@ -401,7 +306,6 @@ export const ProductCarousel = () => {
                 </motion.div>
               ))}
             </div>
->>>>>>> origin/main
           </div>
 
           {/* Mobile Navigation Indicators */}
@@ -425,12 +329,6 @@ export const ProductCarousel = () => {
           viewport={{ once: true }}
           transition={{ delay: 1 }}
         >
-<<<<<<< HEAD
-          <p className="text-muted-foreground text-sm">
-            <span className="md:hidden">Swipe horizontally to explore more products</span>
-            <span className="hidden md:inline">Use buttons or scroll to explore more products</span>
-          </p>
-=======
           {!isMobile ? (
             <p className="text-muted-foreground text-sm">
               Hover and scroll horizontally or use navigation buttons
@@ -440,7 +338,6 @@ export const ProductCarousel = () => {
               Swipe left or right to explore products
             </p>
           )}
->>>>>>> origin/main
         </motion.div>
       </div>
     </section>
