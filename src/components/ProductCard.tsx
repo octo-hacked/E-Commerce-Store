@@ -19,6 +19,7 @@ interface ProductCardProps {
 export const ProductCard = ({ product }: ProductCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [ripples, setRipples] = useState<
     Array<{ id: number; x: number; y: number }>
   >([]);
@@ -27,18 +28,26 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
+  // Detect mobile
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
   // Smooth spring animations for 3D tilt
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [15, -15]), {
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [8, -8]), {
     stiffness: 300,
     damping: 30,
   });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-15, 15]), {
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-8, 8]), {
     stiffness: 300,
     damping: 30,
   });
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (!cardRef.current || isMobile) return;
 
     const rect = cardRef.current.getBoundingClientRect();
     const width = rect.width;
@@ -77,22 +86,22 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   return (
     <motion.div
       ref={cardRef}
-      className="relative w-full h-[400px] md:h-[450px] perspective-1000 flex-shrink-0"
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
+      className="relative w-full perspective-1000 flex-shrink-0"
+      onMouseMove={!isMobile ? handleMouseMove : undefined}
+      onMouseEnter={!isMobile ? () => setIsHovered(true) : undefined}
       onMouseLeave={handleMouseLeave}
       style={{
         perspective: 1000,
       }}
     >
       <motion.div
-        className="w-full h-full bg-card rounded-2xl shadow-luxury border border-border overflow-hidden group max-w-[280px] md:max-w-[320px] mx-auto"
+        className="w-full bg-card rounded-2xl shadow-lg border border-border overflow-hidden group"
         style={{
-          rotateX,
-          rotateY,
+          rotateX: isMobile ? 0 : rotateX,
+          rotateY: isMobile ? 0 : rotateY,
           transformStyle: "preserve-3d",
         }}
-        whileHover={{ z: 50 }}
+        whileHover={!isMobile ? { z: 50 } : {}}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
       >
         {/* Product Badge */}
@@ -103,7 +112,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         )}
 
         {/* Product Image */}
-        <div className="relative h-48 md:h-64 overflow-hidden">
+        <div className="relative aspect-square overflow-hidden">
           {!isImageLoaded && (
             <div className="w-full h-full bg-muted animate-pulse">
               <div className="w-full h-full bg-gradient-to-r from-muted via-muted-foreground/10 to-muted animate-shimmer" />
@@ -115,7 +124,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
             className="w-full h-full object-cover"
             onLoad={() => setIsImageLoaded(true)}
             animate={{
-              scale: isHovered ? 1.1 : 1,
+              scale: isHovered && !isMobile ? 1.1 : 1,
             }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
           />
@@ -124,24 +133,24 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           <motion.div
             className="absolute inset-0 bg-black/20"
             initial={{ opacity: 0 }}
-            animate={{ opacity: isHovered ? 1 : 0 }}
+            animate={{ opacity: isHovered && !isMobile ? 1 : 0 }}
             transition={{ duration: 0.3 }}
           />
         </div>
 
         {/* Product Info */}
-        <div className="p-4 md:p-6 space-y-3 md:space-y-4">
-          <h3 className="text-lg md:text-xl font-semibold text-foreground group-hover:text-primary transition-colors leading-tight">
+        <div className="p-4 space-y-3">
+          <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors leading-tight line-clamp-2">
             {product.name}
           </h3>
 
           {/* Price */}
           <div className="flex items-center gap-2">
-            <span className="text-xl md:text-2xl font-bold text-primary">
+            <span className="text-xl font-bold text-primary">
               ${product.price.toFixed(2)}
             </span>
             {product.originalPrice && (
-              <span className="text-sm md:text-lg text-muted-foreground line-through">
+              <span className="text-sm text-muted-foreground line-through">
                 ${product.originalPrice}
               </span>
             )}
@@ -149,7 +158,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
 
           {/* Add to Cart Button with Ripple Effect */}
           <Button
-            className="w-full hero-button relative overflow-hidden group"
+            className="w-full hero-button relative overflow-hidden group text-sm"
             onClick={handleAddToCart}
           >
             <ShoppingCart className="mr-2 h-4 w-4" />
