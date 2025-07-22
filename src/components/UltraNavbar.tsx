@@ -21,17 +21,17 @@ interface NavbarProps {
 }
 
 const navItems = [
-  { name: "Home", href: "#", id: "home" },
+  { name: "Home", href: "/", id: "home" },
   {
     name: "Collections",
-    href: "#collections",
+    href: "/collections",
     id: "collections",
     hasDropdown: true,
   },
-  { name: "New Arrivals", href: "#new", id: "new", badge: "New" },
-  { name: "Sale", href: "#sale", id: "sale", badge: "Hot" },
-  { name: "About", href: "#about", id: "about" },
-  { name: "Contact", href: "#contact", id: "contact" },
+  { name: "New Arrivals", href: "/new-arrivals", id: "new", badge: "New" },
+  { name: "Sale", href: "/sale", id: "sale", badge: "Hot" },
+  { name: "About", href: "/about", id: "about" },
+  { name: "Contact", href: "/contact", id: "contact" },
 ] as const;
 
 // Memoized components for better performance
