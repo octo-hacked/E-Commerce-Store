@@ -194,7 +194,7 @@ export const ProductGrid = () => {
   const shadowOffset = Math.max(0, (scrollY - 800) * 0.1);
 
   return (
-    <section className="py-20 bg-background relative overflow-hidden">
+        <section className="py-8 md:py-20 bg-background relative overflow-hidden">
       {/* Parallax Depth Shadows */}
       <motion.div
         className="absolute inset-0 pointer-events-none"
@@ -211,10 +211,10 @@ export const ProductGrid = () => {
 
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-12 md:mb-16 gap-6 md:gap-0">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 md:mb-16 gap-4 md:gap-0">
           <div className="text-center md:text-left">
             <motion.h2
-              className="text-3xl md:text-5xl lg:text-6xl font-display font-bold text-gradient-primary mb-2 md:mb-4"
+              className="text-2xl md:text-5xl lg:text-6xl font-display font-bold text-gradient-primary mb-1 md:mb-4"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -223,7 +223,7 @@ export const ProductGrid = () => {
               Full Collection
             </motion.h2>
             <motion.p
-              className="text-base md:text-xl text-muted-foreground"
+                            className="text-sm md:text-xl text-muted-foreground"
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -253,7 +253,7 @@ export const ProductGrid = () => {
         </div>
 
         {/* Product Grid - Mobile: 2 columns, Desktop: 3-4 columns */}
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-6">
+                <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
           {filteredProducts.map((product, index) => (
             <GridProductCard
               key={product.id}
@@ -264,17 +264,17 @@ export const ProductGrid = () => {
           ))}
         </div>
 
-        {/* CTA Section */}
+        {/* CTA Section - Enhanced Visibility */}
         <motion.div
-          className="mt-16 md:mt-20 text-center"
+          className="mt-12 md:mt-20 text-center relative z-10"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.3 }}
         >
-          <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 rounded-3xl p-8 md:p-12 border border-primary/20">
+          <div className="bg-gradient-to-br from-primary/20 via-accent/10 to-primary/20 rounded-3xl p-6 md:p-12 border border-primary/30 shadow-luxury backdrop-blur-sm">
             <motion.h3
-              className="text-2xl md:text-4xl font-bold text-foreground mb-3 md:mb-4"
+              className="text-xl md:text-4xl font-display font-bold text-gradient-primary mb-3 md:mb-4"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -283,7 +283,7 @@ export const ProductGrid = () => {
               Discover More Luxury
             </motion.h3>
             <motion.p
-              className="text-sm md:text-lg text-muted-foreground mb-6 md:mb-8 max-w-2xl mx-auto"
+              className="text-sm md:text-lg text-muted-foreground mb-6 md:mb-8 max-w-2xl mx-auto leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -301,24 +301,24 @@ export const ProductGrid = () => {
             >
               <Button
                 size="lg"
-                className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 text-base md:text-lg font-semibold"
+                className="hero-button bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-primary-foreground px-8 py-3 text-sm md:text-lg font-semibold shadow-glow w-full sm:w-auto"
                 onClick={() => {
                   // Navigate to full collection page
                   window.location.href = "/collection";
                 }}
               >
-                View Full Collection
+                ✨ View Full Collection
               </Button>
               <Button
                 variant="outline"
                 size="lg"
-                className="px-8 py-3 text-base md:text-lg"
+                className="border-primary/50 text-primary hover:bg-primary/10 px-8 py-3 text-sm md:text-lg backdrop-blur-sm w-full sm:w-auto"
                 onClick={() => {
                   // Navigate to personalized recommendations
                   window.location.href = "/recommendations";
                 }}
               >
-                Get Personalized Picks
+                🎯 Get Personalized Picks
               </Button>
             </motion.div>
           </div>

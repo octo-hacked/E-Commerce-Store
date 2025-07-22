@@ -76,9 +76,9 @@ export const HeroSection = () => {
         </div>
       </div>
 
-      {/* Main content - perfectly centered */}
-      <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4 py-16 md:py-0">
-        <div className="max-w-6xl mx-auto space-y-6 md:space-y-8">
+            {/* Main content - perfectly centered */}
+            <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4 py-16 md:py-0">
+                        <div className="max-w-6xl mx-auto space-y-6 md:space-y-8">
           {/* Premium badge */}
           <div
             className="parallax-front"
@@ -89,7 +89,7 @@ export const HeroSection = () => {
           >
             <Badge
               variant="outline"
-              className="bg-black/20 backdrop-blur-sm border-amber-400/50 text-amber-400 px-6 py-2 text-sm font-medium uppercase tracking-wider"
+                                          className="bg-black/20 backdrop-blur-sm border-amber-400/50 text-amber-400 px-6 py-2 text-sm font-medium uppercase tracking-wider"
             >
               <Crown className="w-3 h-3 mr-2" />
               Luxury Collection 2024
@@ -104,7 +104,7 @@ export const HeroSection = () => {
               willChange: "transform",
             }}
           >
-            <div className="md:hidden">
+                                    <div className="md:hidden">
               <AnimatedHeadline
                 text="Luxury"
                 className="text-5xl text-white font-light tracking-wide leading-tight"
@@ -129,13 +129,13 @@ export const HeroSection = () => {
               transform: `translateY(${scrollY * -0.1}px)`,
             }}
           >
-            <p className="text-base md:text-lg text-white/80 mb-6 max-w-4xl mx-auto font-light leading-relaxed">
+                                    <p className="text-base md:text-lg text-white/80 mb-6 max-w-4xl mx-auto font-light leading-relaxed">
               Discover our exclusive collection of premium fashion and
               accessories crafted for the discerning individual.
             </p>
 
             {/* Trust indicators */}
-            <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 text-sm text-white/70">
+                                    <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 text-sm text-white/70">
               <div className="flex items-center gap-2">
                 <Star className="w-4 h-4 text-amber-400" />
                 <span>Curated Excellence</span>
@@ -158,7 +158,7 @@ export const HeroSection = () => {
               transform: `translateY(${scrollY * -0.15}px)`,
             }}
           >
-            <Button
+                                    <Button
               size="lg"
               className="hero-button bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-black text-sm md:text-lg px-8 md:px-12 py-4 md:py-6 font-semibold tracking-wider uppercase border-0 shadow-2xl hover:shadow-amber-500/25 transition-all duration-300"
             >

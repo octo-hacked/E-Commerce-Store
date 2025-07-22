@@ -2,7 +2,8 @@ import { useState } from "react";
 import { HeroSection } from "@/components/HeroSection";
 import { CustomCursor } from "@/components/CustomCursor";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
-import { useMobileScroll } from "@/hooks/useMobileScroll";
+import { useSmoothScroll } from "@/hooks/useSmoothScroll";
+
 
 import { ProductCarousel } from "@/components/ProductCarousel";
 import { ProductGrid } from "@/components/ProductGrid";
@@ -14,11 +15,13 @@ import { MobileResponsiveLayout } from "@/components/MobileResponsiveLayout";
 import { UltraNavbar } from "@/components/UltraNavbar";
 
 const Index = () => {
-  const [cartItemCount, setCartItemCount] = useState(3); // Mock cart count
+    const [cartItemCount, setCartItemCount] = useState(3); // Mock cart count
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  // Ensure proper mobile scrolling
-  useMobileScroll();
+  // Enable ultra-smooth scrolling
+  useSmoothScroll();
+
+  
 
   const handleRefresh = async () => {
     // Simulate refresh action
@@ -42,7 +45,7 @@ const Index = () => {
         cartItemCount={cartItemCount}
         onCartOpen={handleCartOpen}
       >
-        <div className="min-h-screen bg-background">
+                        <div className="min-h-screen bg-background smooth-scroll">
           <CustomCursor />
           <UltraNavbar
             cartItemCount={cartItemCount}

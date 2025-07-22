@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useOptimizedScroll } from "@/hooks/useOptimizedScroll";
@@ -21,17 +22,17 @@ interface NavbarProps {
 }
 
 const navItems = [
-  { name: "Home", href: "#", id: "home" },
+  { name: "Home", href: "/", id: "home" },
   {
     name: "Collections",
-    href: "#collections",
+    href: "/collections",
     id: "collections",
     hasDropdown: true,
   },
-  { name: "New Arrivals", href: "#new", id: "new", badge: "New" },
-  { name: "Sale", href: "#sale", id: "sale", badge: "Hot" },
-  { name: "About", href: "#about", id: "about" },
-  { name: "Contact", href: "#contact", id: "contact" },
+  { name: "New Arrivals", href: "/new-arrivals", id: "new", badge: "New" },
+  { name: "Sale", href: "/sale", id: "sale", badge: "Hot" },
+  { name: "About", href: "/about", id: "about" },
+  { name: "Contact", href: "/contact", id: "contact" },
 ] as const;
 
 // Memoized components for better performance
@@ -192,15 +193,19 @@ export const UltraNavbar = ({ cartItemCount = 0, onCartOpen }: NavbarProps) => {
   const toggleMenu = useCallback(() => setIsMenuOpen((prev) => !prev), []);
   const toggleSearch = useCallback(() => setIsSearchOpen((prev) => !prev), []);
 
+  const navigate = useNavigate();
+
   const handleNavClick = useCallback(
     (href: string) => {
       closeMenu();
       if (href.startsWith("#")) {
         const element = document.querySelector(href);
         element?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        navigate(href);
       }
     },
-    [closeMenu],
+    [closeMenu, navigate],
   );
 
   // Memoized navigation items
