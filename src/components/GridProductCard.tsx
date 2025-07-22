@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { Eye } from "lucide-react";
+import { Eye, ShoppingCart } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface Product {
   id: number;
