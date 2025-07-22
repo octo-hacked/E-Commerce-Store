@@ -77,7 +77,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   return (
     <motion.div
       ref={cardRef}
-      className="relative min-w-[280px] md:min-w-[320px] h-[400px] md:h-[450px] perspective-1000"
+      className="relative w-full h-[400px] md:h-[450px] perspective-1000 flex-shrink-0"
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
@@ -86,7 +86,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
       }}
     >
       <motion.div
-        className="w-full h-full bg-card rounded-2xl shadow-luxury border border-border overflow-hidden group"
+        className="w-full h-full bg-card rounded-2xl shadow-luxury border border-border overflow-hidden group max-w-[280px] md:max-w-[320px] mx-auto"
         style={{
           rotateX,
           rotateY,

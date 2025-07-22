@@ -17,6 +17,25 @@
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
+
+  /* Prevent page scroll when hovering over carousel */
+  .carousel-container:hover {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  /* Mobile carousel optimizations */
+  @media (max-width: 768px) {
+    .carousel-container {
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .carousel-item {
+      scroll-snap-align: start;
+      flex-shrink: 0;
+    }
+  }
 }
 
 @layer base {
