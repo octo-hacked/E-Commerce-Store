@@ -124,7 +124,10 @@ export const ProductCarousel = () => {
   };
 
   return (
-        <section className="py-8 md:py-20 bg-background overflow-hidden">
+        <section
+          className="py-8 md:py-20 bg-background overflow-hidden"
+          onWheel={handleWheel}
+        >
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -173,18 +176,25 @@ export const ProductCarousel = () => {
         {/* Carousel Container */}
         <div
           ref={containerRef}
-          className="overflow-x-auto overflow-y-visible scrollbar-hide"
+          className="overflow-x-auto overflow-y-hidden scrollbar-hide"
           onScroll={checkScrollButtons}
-          onWheel={handleWheel}
           style={{
             scrollbarWidth: "none",
             msOverflowStyle: "none",
             touchAction: "pan-x", // Allow only horizontal panning on mobile
             height: "auto", // Ensure auto height
-            maxHeight: "none" // Remove any height restrictions
+            maxHeight: "500px" // Constrain height on mobile to prevent vertical scroll
           }}
         >
-          <div className="flex gap-4 md:gap-8 px-4 pb-4" style={{ height: "auto", alignItems: "stretch" }}>
+          <div
+            className="flex gap-4 md:gap-8 px-4 pb-4"
+            style={{
+              height: "auto",
+              alignItems: "flex-start",
+              minHeight: "400px", // Ensure consistent height
+              maxHeight: "450px" // Prevent overflow on mobile
+            }}
+          >
             {products.map((product, index) => (
               <motion.div
                 key={product.id}
