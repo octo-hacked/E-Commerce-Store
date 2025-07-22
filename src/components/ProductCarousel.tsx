@@ -108,19 +108,20 @@ export const ProductCarousel = () => {
     const isMobile = window.innerWidth < 768;
     if (isMobile) return;
 
-    // When hovering over carousel, capture ALL scroll events and convert to horizontal scrolling
-    if (canScrollLeft || canScrollRight) {
-      e.preventDefault();
-      e.stopPropagation();
+    // Only handle if we can actually scroll the carousel
+    if (!(canScrollLeft || canScrollRight)) return;
 
-      // Convert vertical scroll to horizontal movement
-      const scrollAmount = e.deltaX !== 0 ? e.deltaX : e.deltaY;
+    // Capture ALL scroll events within the carousel section
+    e.preventDefault();
+    e.stopPropagation();
 
-      containerRef.current.scrollBy({
-        left: scrollAmount,
-        behavior: "smooth",
-      });
-    }
+    // Convert vertical scroll to horizontal movement
+    const scrollAmount = e.deltaX !== 0 ? e.deltaX : e.deltaY;
+
+    containerRef.current.scrollBy({
+      left: scrollAmount,
+      behavior: "smooth",
+    });
   };
 
   return (
