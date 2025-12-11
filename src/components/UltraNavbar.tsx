@@ -125,23 +125,36 @@ export const UltraNavbar = ({ cartItemCount = 0, onCartOpen }: NavbarProps) => {
   const [hasScrolled, setHasScrolled] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
-  // Ultra-responsive scroll handling
-  useOptimizedScroll({
-    onScroll: useCallback((scrollY: number, direction: "up" | "down") => {
-      // Update background blur state
-      setHasScrolled(scrollY > 50);
+  // Simple scroll handling for show/hide navbar
+  useEffect(() => {
+    let lastScrollY = 0;
+    let ticking = false;
 
-      // Show/hide navbar based on scroll direction and position - immediate response
-      if (scrollY < 60) {
-        // Reduced from 80 to 60
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      setHasScrolled(currentScrollY > 50);
+
+      if (currentScrollY < 60) {
         setIsVisible(true);
       } else {
-        setIsVisible(direction === "up");
+        setIsVisible(currentScrollY < lastScrollY);
       }
-    }, []),
-    threshold: 1, // Minimal threshold for immediate response
-    throttleMs: 4, // Ultra-fast updates for immediate feedback
-  });
+
+      lastScrollY = currentScrollY;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(handleScroll);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Mobile detection with debounce
   useEffect(() => {
