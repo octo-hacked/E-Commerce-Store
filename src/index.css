@@ -1,6 +1,5 @@
 /* Imports must come first */
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
-@import 'locomotive-scroll/dist/locomotive-scroll.css';
 @import "./styles/mobile.css";
 
 /* Tailwind directives */
@@ -21,53 +20,20 @@
 
   /* Carousel container optimizations */
   .carousel-container {
-    /* Ensure only horizontal scrolling */
     overflow-x: auto;
     overflow-y: hidden;
-    /* Smooth scrolling for all browsers */
     scroll-behavior: smooth;
-    /* Hardware acceleration */
-    transform: translateZ(0);
-    will-change: scroll-position;
-    /* Better touch scrolling on mobile */
-    -webkit-overflow-scrolling: touch;
-    /* Prevent momentum scrolling interference */
-    overscroll-behavior-x: contain;
-    overscroll-behavior-y: none;
   }
 
-  /* Desktop carousel behavior */
-  @media (min-width: 768px) {
-    .carousel-container {
-      /* Prevent page scroll when hovering */
-      overscroll-behavior: contain;
-    }
-    
-    .carousel-container:hover {
-      /* Lock vertical scrolling when hovering */
-      overscroll-behavior-y: none;
-    }
-  }
-
-  /* Mobile carousel optimizations */
   @media (max-width: 768px) {
     .carousel-container {
-      /* Snap scrolling for better UX */
       scroll-snap-type: x mandatory;
-      /* Ensure smooth touch scrolling */
-      -webkit-overflow-scrolling: touch;
-      /* Prevent vertical scroll interference */
       touch-action: pan-x;
-      /* Optimize for mobile performance */
-      contain: layout style paint;
     }
-    
+
     .carousel-item {
       scroll-snap-align: start;
       flex-shrink: 0;
-      /* Prevent vertical overflow */
-      max-height: 100%;
-      overflow: hidden;
     }
   }
 
@@ -210,95 +176,10 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Ultra smooth scrolling */
+  /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 2rem;
-  }
-
-  .smooth-scroll {
-    scroll-behavior: smooth;
-  }
-
-  @supports (scroll-behavior: smooth) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
-
-  /* Enhanced smooth scrolling for webkit browsers */
-  @media screen and (-webkit-min-device-pixel-ratio: 0) {
-    html, body {
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
-    }
-  }
-
-  /* Locomotive Scroll compatibility */
-  html.has-scroll-smooth {
-    overflow: hidden;
-  }
-
-  html.has-scroll-dragging {
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-  }
-
-  .has-scroll-smooth body {
-    overflow: hidden;
-  }
-
-  .has-scroll-smooth [data-scroll-container] {
-    min-height: 100vh;
-  }
-
-  [data-scroll-direction="horizontal"] [data-scroll-container] {
-    height: 100vh;
-    display: inline-block;
-    white-space: nowrap;
-  }
-
-  [data-scroll-direction="horizontal"] [data-scroll-section] {
-    display: inline-block;
-    vertical-align: top;
-    white-space: nowrap;
-    height: 100%;
-  }
-
-  .c-scrollbar {
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 11px;
-    height: 100%;
-    transform-origin: center right;
-    transition: transform 0.3s, opacity 0.3s;
-    opacity: 0;
-  }
-
-  .c-scrollbar:hover {
-    transform: scaleX(1.45);
-  }
-
-  .c-scrollbar_thumb {
-    position: absolute;
-    top: 0;
-    right: 0;
-    background-color: rgba(255, 255, 255, 0.5);
-    opacity: 0.5;
-    width: 7px;
-    border-radius: 10px;
-    margin: 0 2px;
-    cursor: -webkit-grab;
-    cursor: grab;
-  }
-
-  .has-scroll-smooth .c-scrollbar {
-    opacity: 1;
   }
 
   /* Hide cursor only on desktop */

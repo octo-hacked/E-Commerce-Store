@@ -238,17 +238,19 @@ const TimelineItem = ({
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <motion.div
+    <div
       ref={ref}
       className={`relative transition-all duration-1000 ${
         isActive ? "scale-105" : "scale-100"
       }`}
-      initial={{ opacity: 0, y: 50 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-      transition={{ duration: 0.8, delay: index * 0.2 }}
     >
       {/* Mobile Layout */}
-      <div className="md:hidden flex gap-4 py-6">
+      <motion.div
+        className="md:hidden flex gap-4 py-6"
+        initial={{ opacity: 0, y: 30 }}
+        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+        transition={{ duration: 0.6 }}
+      >
         {/* Timeline connector */}
         <div className="flex flex-col items-center">
           <motion.div
@@ -288,10 +290,15 @@ const TimelineItem = ({
             </div>
           </motion.div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Desktop Layout - Left/Right Alternating */}
-      <div className="hidden md:flex items-center gap-8 py-12">
+      <motion.div
+        className="hidden md:flex items-center gap-8 py-12"
+        initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
+        animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
+        transition={{ duration: 0.6 }}
+      >
         {/* Timeline connector */}
         <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-px bg-primary/30">
           <motion.div
@@ -309,13 +316,6 @@ const TimelineItem = ({
             className="bg-card border rounded-lg p-6 shadow-lg"
             whileHover={{ y: -5, boxShadow: "0 20px 50px rgba(0,0,0,0.2)" }}
             transition={{ duration: 0.3 }}
-            initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
-            animate={
-              isInView
-                ? { opacity: 1, x: 0 }
-                : { opacity: 0, x: index % 2 === 0 ? -100 : 100 }
-            }
-            transition={{ duration: 0.8, delay: index * 0.2 }}
           >
             <div
               className={`flex items-center gap-3 mb-3 ${index % 2 === 0 ? "justify-end" : "justify-start"}`}
@@ -337,8 +337,8 @@ const TimelineItem = ({
             </div>
           </motion.div>
         </div>
-      </div>
-    </motion.div>
+      </motion.div>
+    </div>
   );
 };
 
