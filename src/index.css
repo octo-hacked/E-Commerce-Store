@@ -20,53 +20,20 @@
 
   /* Carousel container optimizations */
   .carousel-container {
-    /* Ensure only horizontal scrolling */
     overflow-x: auto;
     overflow-y: hidden;
-    /* Smooth scrolling for all browsers */
     scroll-behavior: smooth;
-    /* Hardware acceleration */
-    transform: translateZ(0);
-    will-change: scroll-position;
-    /* Better touch scrolling on mobile */
-    -webkit-overflow-scrolling: touch;
-    /* Prevent momentum scrolling interference */
-    overscroll-behavior-x: contain;
-    overscroll-behavior-y: none;
   }
 
-  /* Desktop carousel behavior */
-  @media (min-width: 768px) {
-    .carousel-container {
-      /* Prevent page scroll when hovering */
-      overscroll-behavior: contain;
-    }
-    
-    .carousel-container:hover {
-      /* Lock vertical scrolling when hovering */
-      overscroll-behavior-y: none;
-    }
-  }
-
-  /* Mobile carousel optimizations */
   @media (max-width: 768px) {
     .carousel-container {
-      /* Snap scrolling for better UX */
       scroll-snap-type: x mandatory;
-      /* Ensure smooth touch scrolling */
-      -webkit-overflow-scrolling: touch;
-      /* Prevent vertical scroll interference */
       touch-action: pan-x;
-      /* Optimize for mobile performance */
-      contain: layout style paint;
     }
-    
+
     .carousel-item {
       scroll-snap-align: start;
       flex-shrink: 0;
-      /* Prevent vertical overflow */
-      max-height: 100%;
-      overflow: hidden;
     }
   }
 
